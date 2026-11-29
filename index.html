@@ -875,8 +875,238 @@
       transition: width 0.08s linear;
     }
 
+    /* =====================================================================
+       CARTOGRAPHIC INITIALIZATION / ATLAS OPENING SCREEN
+       ===================================================================== */
+    .atlas-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background-color: #F4F0E6;
+      background-image:
+        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.48), rgba(180, 147, 86, 0.08) 68%, rgba(23, 61, 50, 0.1) 100%),
+        linear-gradient(to right, rgba(130, 150, 135, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(130, 150, 135, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+      color: #282C29;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(0.75rem, 2.5vw, 2rem);
+      overflow-y: auto;
+      opacity: 1;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+    }
+
+    .atlas-intro.is-closing {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .atlas-intro[hidden] {
+      display: none !important;
+    }
+
+    .atlas-folio {
+      position: relative;
+      width: min(1120px, 100%);
+      background: rgba(244, 240, 230, 0.94);
+      border: 1.5px solid #173D32;
+      outline: 1px solid rgba(180, 147, 86, 0.65);
+      outline-offset: 6px;
+      padding: clamp(1rem, 2.4vw, 1.85rem) clamp(1rem, 3vw, 2.25rem);
+      box-shadow: 0 24px 64px rgba(23, 61, 50, 0.14), inset 0 0 0 1px rgba(130, 150, 135, 0.32);
+    }
+
+    .atlas-folio-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #829687;
+      border-bottom: 1px solid rgba(130, 150, 135, 0.4);
+      padding-bottom: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .atlas-folio-bar strong {
+      color: #173D32;
+      font-weight: 700;
+    }
+
+    .atlas-title-block {
+      text-align: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .atlas-title {
+      margin: 0;
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", serif;
+      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-indent: 0.2em;
+      color: #173D32;
+      line-height: 1.08;
+    }
+
+    .atlas-subtitle {
+      margin: 0.35rem auto 0;
+      font-size: clamp(0.84rem, 1.4vw, 1rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #282C29;
+      font-weight: 500;
+    }
+
+    .atlas-rule {
+      width: min(260px, 60%);
+      height: 1px;
+      margin: 0.7rem auto 0;
+      background: linear-gradient(90deg, transparent, #B49356, #173D32, #B49356, transparent);
+    }
+
+    .atlas-map-frame {
+      position: relative;
+      border: 1px solid rgba(23, 61, 50, 0.35);
+      background:
+        radial-gradient(circle at 52% 48%, rgba(255, 255, 255, 0.55), rgba(244, 240, 230, 0.85) 75%);
+      padding: 0.35rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .atlas-map-frame::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(180, 147, 86, 0.35);
+      pointer-events: none;
+    }
+
+    .atlas-map-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 430px;
+      user-select: none;
+    }
+
+    .atlas-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-top: 0.5rem;
+      border-top: 1px solid rgba(130, 150, 135, 0.4);
+    }
+
+    .atlas-progress-wrap {
+      flex: 1 1 280px;
+      min-width: 220px;
+    }
+
+    .atlas-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: #282C29;
+      margin-bottom: 0.38rem;
+    }
+
+    .atlas-status-caption {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      font-style: italic;
+      color: #173D32;
+      font-size: 0.92rem;
+    }
+
+    .atlas-telemetry {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #829687;
+    }
+
+    .atlas-hairline-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(130, 150, 135, 0.25);
+      overflow: hidden;
+    }
+
+    .atlas-hairline-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #829687, #173D32 65%, #B49356);
+      transition: width 0.22s ease-out;
+    }
+
+    .atlas-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .atlas-btn {
+      appearance: none;
+      border: 1px solid rgba(23, 61, 50, 0.38);
+      background: transparent;
+      color: #173D32;
+      padding: 0.5rem 0.95rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .atlas-btn:hover {
+      background: rgba(180, 147, 86, 0.14);
+      border-color: #B49356;
+    }
+
+    .atlas-btn-primary {
+      background: #173D32;
+      color: #F4F0E6;
+      border-color: #173D32;
+    }
+
+    .atlas-btn-primary:hover {
+      background: #1f5042;
+      border-color: #B49356;
+      color: #ffffff;
+    }
+
+    .atlas-node-group {
+      cursor: pointer;
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .atlas-edge-path {
+      transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+
+    .atlas-opt-path {
+      transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .atlas-hull-path {
+      transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+
     @media print {
-      .tour-spotlight-ring, .tour-card {
+      .atlas-intro, .tour-spotlight-ring, .tour-card {
         display: none !important;
       }
       body {
@@ -949,6 +1179,47 @@
   </style>
 </head>
 <body>
+  <!-- ============================================================
+       CARTOGRAPHIC INITIALIZATION / ATLAS OPENING SCREEN
+       ============================================================ -->
+  <div id="atlas-intro" class="atlas-intro" role="dialog" aria-modal="true" aria-labelledby="atlas-main-title">
+    <div class="atlas-folio">
+      <div class="atlas-folio-bar">
+        <span><strong>Folio I</strong> &middot; Weighted Network Cartography</span>
+        <span>Survey Grid &middot; G = (V, E)</span>
+        <span><strong>Scale 1 : 25,000</strong> &middot; Optimal Path Atlas</span>
+      </div>
+
+      <div class="atlas-title-block">
+        <h1 id="atlas-main-title" class="atlas-title">ROUTEX</h1>
+        <p class="atlas-subtitle">A Mathematical Modelling &amp; Network Optimization Laboratory</p>
+        <div class="atlas-rule" aria-hidden="true"></div>
+      </div>
+
+      <div class="atlas-map-frame">
+        <svg id="svg-atlas-intro" viewBox="0 0 960 440" aria-label="Animated cartographic shortest-path network map"></svg>
+      </div>
+
+      <div class="atlas-footer">
+        <div class="atlas-progress-wrap">
+          <div class="atlas-status-row">
+            <span class="atlas-status-caption" id="atlas-status-caption">I. Plotting survey vertices&hellip;</span>
+            <span class="atlas-telemetry" id="atlas-telemetry">Click any station to inspect</span>
+          </div>
+          <div class="atlas-hairline-track">
+            <div class="atlas-hairline-fill" id="atlas-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="atlas-actions">
+          <button class="atlas-btn" id="atlas-btn-replay" type="button">Replay Map</button>
+          <button class="atlas-btn" id="atlas-btn-hold" type="button">Inspect Map</button>
+          <button class="atlas-btn atlas-btn-primary" id="atlas-btn-enter" type="button">Enter Laboratory &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <header class="app-header">
     <div class="header-top">
       <div class="brand">
@@ -971,6 +1242,7 @@
         <span class="status-pill ok" id="hdr-graph-pill"><span class="dot"></span><span id="hdr-graph-summary">|V|=7 |E|=11</span></span>
         <span class="status-pill" id="hdr-dir-pill"><span id="hdr-dir-label">Undirected</span></span>
         <span class="status-pill ok" id="hdr-weight-pill"><span class="dot"></span><span id="hdr-weight-label">w &ge; 0 (Dijkstra Safe)</span></span>
+        <button class="btn btn-sm" id="btn-replay-intro" title="Open Cartographic Atlas Intro">Atlas Intro</button>
         <button class="btn btn-sm btn-primary" id="btn-auto-tour" title="Start guided 13-step interactive tour">&#9654; Auto Tour</button>
       </div>
     </div>
@@ -5784,23 +6056,533 @@
         }
       });
 
-      // Entry points: ?tour=1 auto-starts, otherwise first-time visitors see a hint toast
-      (function initTourEntry() {
-        const params = new URLSearchParams(window.location.search);
-        if (params.get("tour") === "1") {
-          setTimeout(startTour, 120);
+      /* =====================================================================
+         16. CARTOGRAPHIC INITIALIZATION / ATLAS OPENING SCREEN
+         ===================================================================== */
+      const atlasOverlay = document.getElementById("atlas-intro");
+      const atlasSvg = document.getElementById("svg-atlas-intro");
+      const atlasCaption = document.getElementById("atlas-status-caption");
+      const atlasTelemetry = document.getElementById("atlas-telemetry");
+      const atlasProgressFill = document.getElementById("atlas-progress-fill");
+      const atlasHoldBtn = document.getElementById("atlas-btn-hold");
+
+      const ATLAS_NODES = [
+        { id: "A", name: "Origin",        coord: "28\u00B036'N 77\u00B011'E", x: 115, y: 235, dist: 0 },
+        { id: "B", name: "North Ridge",   coord: "28\u00B039'N 77\u00B013'E", x: 230, y: 115, dist: 5 },
+        { id: "C", name: "Lower Ford",    coord: "28\u00B034'N 77\u00B013'E", x: 255, y: 315, dist: 3 },
+        { id: "D", name: "High Pass",     coord: "28\u00B039'N 77\u00B016'E", x: 395, y: 130, dist: 9 },
+        { id: "E", name: "Central Vale",  coord: "28\u00B036'N 77\u00B016'E", x: 415, y: 255, dist: 6 },
+        { id: "F", name: "South Basin",   coord: "28\u00B033'N 77\u00B017'E", x: 455, y: 365, dist: 8 },
+        { id: "G", name: "East Spire",    coord: "28\u00B038'N 77\u00B019'E", x: 585, y: 175, dist: 10 },
+        { id: "H", name: "Terrace",       coord: "28\u00B034'N 77\u00B020'E", x: 605, y: 315, dist: 12 },
+        { id: "I", name: "Meridian Gate", coord: "28\u00B036'N 77\u00B022'E", x: 735, y: 245, dist: 13 },
+        { id: "J", name: "Terminus",      coord: "28\u00B037'N 77\u00B024'E", x: 845, y: 195, dist: 15 }
+      ];
+
+      const ATLAS_EDGES = [
+        { u: "A", v: "B", w: 5, bend: -28 },
+        { u: "A", v: "C", w: 3, bend: 24 },
+        { u: "A", v: "E", w: 9, bend: 0 },
+        { u: "B", v: "D", w: 4, bend: 0 },
+        { u: "B", v: "E", w: 6, bend: -18 },
+        { u: "C", v: "E", w: 3, bend: 22 },
+        { u: "C", v: "F", w: 5, bend: 26 },
+        { u: "D", v: "E", w: 4, bend: 0 },
+        { u: "D", v: "G", w: 5, bend: -24 },
+        { u: "E", v: "G", w: 4, bend: 0 },
+        { u: "E", v: "H", w: 6, bend: 18 },
+        { u: "F", v: "H", w: 4, bend: 0 },
+        { u: "G", v: "I", w: 3, bend: 0 },
+        { u: "G", v: "J", w: 7, bend: -30 },
+        { u: "H", v: "I", w: 5, bend: 22 },
+        { u: "I", v: "J", w: 2, bend: -16 }
+      ];
+
+      const ATLAS_OPT_ROUTE = ["A", "C", "E", "G", "I", "J"];
+
+      const atlasState = {
+        runId: 0,
+        timers: [],
+        held: false,
+        pendingFirstToast: false
+      };
+
+      function clearAtlasTimers() {
+        for (const t of atlasState.timers) clearTimeout(t);
+        atlasState.timers = [];
+      }
+
+      function atlasEdgeGeometry(uNode, vNode, bend) {
+        const dx = vNode.x - uNode.x;
+        const dy = vNode.y - uNode.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const px = -dy / len;
+        const py = dx / len;
+        if (!bend) {
+          return {
+            d: `M ${uNode.x} ${uNode.y} L ${vNode.x} ${vNode.y}`,
+            lx: (uNode.x + vNode.x) / 2 + px * 11,
+            ly: (uNode.y + vNode.y) / 2 + py * 11,
+            approxLen: len
+          };
+        }
+        const mx = (uNode.x + vNode.x) / 2 + px * bend;
+        const my = (uNode.y + vNode.y) / 2 + py * bend;
+        return {
+          d: `M ${uNode.x} ${uNode.y} Q ${mx} ${my} ${vNode.x} ${vNode.y}`,
+          lx: 0.25 * uNode.x + 0.5 * mx + 0.25 * vNode.x,
+          ly: 0.25 * uNode.y + 0.5 * my + 0.25 * vNode.y,
+          approxLen: len * 1.15
+        };
+      }
+
+      function buildAtlasSvg() {
+        atlasSvg.innerHTML = "";
+        const nodeById = new Map(ATLAS_NODES.map((n) => [n.id, n]));
+
+        // 1. Graticule & Topographic Contours
+        const bgLayer = svgEl("g", { "aria-hidden": "true" });
+
+        // Fine coordinate graticule lines
+        for (let x = 120; x <= 840; x += 180) {
+          bgLayer.appendChild(svgEl("line", {
+            x1: x, y1: 16, x2: x, y2: 424,
+            stroke: "rgba(130, 150, 135, 0.22)", "stroke-width": 0.8, "stroke-dasharray": "3 4"
+          }));
+        }
+        for (let y = 85; y <= 365; y += 140) {
+          bgLayer.appendChild(svgEl("line", {
+            x1: 24, y1: y, x2: 936, y2: y,
+            stroke: "rgba(130, 150, 135, 0.22)", "stroke-width": 0.8, "stroke-dasharray": "3 4"
+          }));
+        }
+
+        // Organic closed topographic elevation contours
+        const contours = [
+          "M 165,175 C 215,90 360,72 440,120 C 525,170 505,280 415,320 C 315,365 180,320 155,245 C 145,215 150,198 165,175 Z",
+          "M 205,180 C 245,115 355,102 420,142 C 482,180 468,262 398,292 C 322,324 218,288 198,232 C 190,210 194,195 205,180 Z",
+          "M 250,192 C 280,148 355,142 395,168 C 435,195 424,244 378,264 C 328,284 260,260 246,224 C 241,210 243,202 250,192 Z",
+          "M 510,125 C 585,78 725,95 795,155 C 860,210 855,305 765,345 C 670,388 535,345 495,260 C 470,205 478,145 510,125 Z",
+          "M 555,152 C 615,116 715,128 765,175 C 810,218 804,284 736,314 C 668,344 574,312 544,248 C 528,212 532,168 555,152 Z",
+          "M 605,182 C 645,158 708,168 738,198 C 765,225 760,266 715,284 C 672,300 616,280 598,240 C 589,218 591,192 605,182 Z",
+          "M 55,110 C 110,60 190,55 245,88",
+          "M 695,385 C 770,370 865,340 915,280"
+        ];
+        contours.forEach((d, idx) => {
+          bgLayer.appendChild(svgEl("path", {
+            d,
+            fill: "none",
+            stroke: idx % 2 === 0 ? "rgba(130, 150, 135, 0.34)" : "rgba(180, 147, 86, 0.24)",
+            "stroke-width": idx < 6 ? 1 : 0.9
+          }));
+        });
+
+        // Subtle elevation & coordinate annotations
+        const mapNotes = [
+          { x: 256, y: 152, txt: "180m" },
+          { x: 642, y: 162, txt: "240m" },
+          { x: 48,  y: 26,  txt: "28\u00B040'N" },
+          { x: 48,  y: 416, txt: "28\u00B032'N" },
+          { x: 878, y: 26,  txt: "77\u00B025'E" }
+        ];
+        for (const n of mapNotes) {
+          bgLayer.appendChild(svgEl("text", {
+            x: n.x, y: n.y, fill: "#829687",
+            "font-family": "ui-monospace, monospace", "font-size": "9.5", "letter-spacing": "0.06em"
+          }, n.txt));
+        }
+
+        // Cartographic Compass Rose (bottom-left)
+        const compass = svgEl("g", { transform: "translate(68, 368)" });
+        compass.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 22, fill: "rgba(244,240,230,0.7)", stroke: "#829687", "stroke-width": 1 }));
+        compass.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 17, fill: "none", stroke: "#B49356", "stroke-width": 0.7, "stroke-dasharray": "2 2" }));
+        compass.appendChild(svgEl("polygon", { points: "0,-19 4,-4 0,-7 -4,-4", fill: "#173D32" }));
+        compass.appendChild(svgEl("polygon", { points: "0,19 4,4 0,7 -4,4", fill: "#829687" }));
+        compass.appendChild(svgEl("polygon", { points: "19,0 4,4 7,0 4,-4", fill: "#B49356" }));
+        compass.appendChild(svgEl("polygon", { points: "-19,0 -4,4 -7,0 -4,-4", fill: "#829687" }));
+        compass.appendChild(svgEl("text", {
+          x: 0, y: -25, "text-anchor": "middle", fill: "#173D32",
+          "font-family": "Georgia, serif", "font-size": "10", "font-weight": "700"
+        }, "N"));
+        bgLayer.appendChild(compass);
+
+        // Scale bar (bottom-right)
+        const scale = svgEl("g", { transform: "translate(765, 392)" });
+        scale.appendChild(svgEl("line", { x1: 0, y1: 0, x2: 140, y2: 0, stroke: "#173D32", "stroke-width": 1.3 }));
+        [0, 46, 93, 140].forEach((tx, i) => {
+          scale.appendChild(svgEl("line", { x1: tx, y1: -4, x2: tx, y2: 4, stroke: "#173D32", "stroke-width": 1.2 }));
+          scale.appendChild(svgEl("text", {
+            x: tx, y: 14, "text-anchor": "middle", fill: "#282C29",
+            "font-family": "ui-monospace, monospace", "font-size": "9"
+          }, String(i * 5)));
+        });
+        scale.appendChild(svgEl("text", {
+          x: 70, y: -8, "text-anchor": "middle", fill: "#829687",
+          "font-family": "ui-monospace, monospace", "font-size": "8.5", "letter-spacing": "0.08em"
+        }, "SURVEY SCALE (UNITS)"));
+        bgLayer.appendChild(scale);
+
+        atlasSvg.appendChild(bgLayer);
+
+        // 2. Final Enclosing Boundary Outline (Stage 5)
+        const hullLayer = svgEl("g");
+        const hullD = "M 76,235 L 198,82 L 408,92 L 605,134 L 884,185 L 868,236 L 752,292 L 615,356 L 452,402 L 235,352 Z";
+        const hullLen = 2200;
+        const hullOuter = svgEl("path", {
+          id: "atlas-hull-outer",
+          class: "atlas-hull-path",
+          d: hullD,
+          fill: "rgba(23, 61, 50, 0.025)",
+          stroke: "#173D32",
+          "stroke-width": 1.3,
+          "stroke-dasharray": hullLen,
+          "stroke-dashoffset": hullLen,
+          opacity: 0
+        });
+        const hullInner = svgEl("path", {
+          id: "atlas-hull-inner",
+          class: "atlas-hull-path",
+          d: hullD,
+          fill: "none",
+          stroke: "#B49356",
+          "stroke-width": 0.9,
+          "stroke-dasharray": "6 5",
+          opacity: 0
+        });
+        hullLayer.appendChild(hullOuter);
+        hullLayer.appendChild(hullInner);
+        atlasSvg.appendChild(hullLayer);
+
+        // 3. Network Connections (Stage 2)
+        const edgeLayer = svgEl("g");
+        const weightLayer = svgEl("g");
+        const edgeEls = [];
+
+        for (const e of ATLAS_EDGES) {
+          const nu = nodeById.get(e.u);
+          const nv = nodeById.get(e.v);
+          const geom = atlasEdgeGeometry(nu, nv, e.bend);
+          const path = svgEl("path", {
+            class: "atlas-edge-path",
+            d: geom.d,
+            fill: "none",
+            stroke: "#829687",
+            "stroke-width": 1.65,
+            "stroke-linecap": "round",
+            "stroke-dasharray": geom.approxLen,
+            "stroke-dashoffset": geom.approxLen,
+            opacity: 0.85
+          });
+          edgeLayer.appendChild(path);
+
+          const wg = svgEl("g", { opacity: 0, style: "transition: opacity 0.4s ease;" });
+          wg.appendChild(svgEl("circle", {
+            cx: geom.lx, cy: geom.ly, r: 9.5,
+            fill: "#F4F0E6", stroke: "rgba(130, 150, 135, 0.55)", "stroke-width": 0.9
+          }));
+          wg.appendChild(svgEl("text", {
+            x: geom.lx, y: geom.ly + 3.5, "text-anchor": "middle",
+            fill: "#282C29", "font-family": "ui-monospace, monospace", "font-size": "10", "font-weight": "600"
+          }, String(e.w)));
+          weightLayer.appendChild(wg);
+          edgeEls.push({ path, wg, len: geom.approxLen });
+        }
+        atlasSvg.appendChild(edgeLayer);
+        atlasSvg.appendChild(weightLayer);
+
+        // 4. Optimal Route Segments (Stage 3)
+        const optLayer = svgEl("g");
+        const optSegEls = [];
+        for (let i = 0; i < ATLAS_OPT_ROUTE.length - 1; i++) {
+          const uId = ATLAS_OPT_ROUTE[i];
+          const vId = ATLAS_OPT_ROUTE[i + 1];
+          const match = ATLAS_EDGES.find((e) => (e.u === uId && e.v === vId) || (e.u === vId && e.v === uId));
+          const nu = nodeById.get(uId);
+          const nv = nodeById.get(vId);
+          const bend = match ? (match.u === uId ? match.bend : -match.bend) : 0;
+          const geom = atlasEdgeGeometry(nu, nv, bend);
+
+          const goldGlow = svgEl("path", {
+            class: "atlas-opt-path",
+            d: geom.d,
+            fill: "none",
+            stroke: "rgba(180, 147, 86, 0.4)",
+            "stroke-width": 6,
+            "stroke-linecap": "round",
+            "stroke-dasharray": geom.approxLen,
+            "stroke-dashoffset": geom.approxLen
+          });
+          const mainRoute = svgEl("path", {
+            class: "atlas-opt-path",
+            d: geom.d,
+            fill: "none",
+            stroke: "#173D32",
+            "stroke-width": 2.8,
+            "stroke-linecap": "round",
+            "stroke-dasharray": geom.approxLen,
+            "stroke-dashoffset": geom.approxLen
+          });
+          optLayer.appendChild(goldGlow);
+          optLayer.appendChild(mainRoute);
+          optSegEls.push({ goldGlow, mainRoute, targetId: vId, nu, nv });
+        }
+        atlasSvg.appendChild(optLayer);
+
+        // Travelling antique-gold route marker
+        const traveller = svgEl("circle", {
+          cx: ATLAS_NODES[0].x,
+          cy: ATLAS_NODES[0].y,
+          r: 6,
+          fill: "#B49356",
+          stroke: "#173D32",
+          "stroke-width": 1.8,
+          opacity: 0,
+          style: "transition: cx 0.45s cubic-bezier(0.22,1,0.36,1), cy 0.45s cubic-bezier(0.22,1,0.36,1), opacity 0.25s ease;"
+        });
+        atlasSvg.appendChild(traveller);
+
+        // 5. Survey Nodes (Stage 1 & Stage 4 illumination)
+        const nodeLayer = svgEl("g");
+        const nodeEls = new Map();
+        for (const n of ATLAS_NODES) {
+          const g = svgEl("g", {
+            class: "atlas-node-group",
+            "data-atlas-node": n.id,
+            opacity: 0,
+            transform: `translate(${n.x}, ${n.y}) scale(0.75)`
+          });
+
+          const halo = svgEl("circle", {
+            cx: 0, cy: 0, r: 19,
+            fill: "rgba(180, 147, 86, 0.14)",
+            stroke: "#B49356",
+            "stroke-width": 1.4,
+            opacity: 0,
+            style: "transition: opacity 0.35s ease;"
+          });
+          const ring = svgEl("circle", {
+            cx: 0, cy: 0, r: 13.5,
+            fill: "#F4F0E6",
+            stroke: "#173D32",
+            "stroke-width": 1.8,
+            style: "transition: fill 0.35s ease, stroke 0.35s ease;"
+          });
+          const label = svgEl("text", {
+            x: 0, y: 4.5, "text-anchor": "middle",
+            fill: "#173D32",
+            "font-family": "Georgia, serif", "font-size": "12", "font-weight": "700"
+          }, n.id);
+          const sub = svgEl("text", {
+            x: 0, y: 27, "text-anchor": "middle",
+            fill: "#282C29",
+            "font-family": "system-ui, sans-serif", "font-size": "10", "font-weight": "600"
+          }, n.name);
+
+          // Small distance milestone badge (hidden until route illuminates station)
+          const milestone = svgEl("g", { opacity: 0, style: "transition: opacity 0.35s ease;" });
+          milestone.appendChild(svgEl("rect", {
+            x: 11, y: -21, width: 22, height: 14, rx: 3,
+            fill: "#173D32", stroke: "#B49356", "stroke-width": 0.9
+          }));
+          milestone.appendChild(svgEl("text", {
+            x: 22, y: -11, "text-anchor": "middle",
+            fill: "#F4F0E6", "font-family": "ui-monospace, monospace", "font-size": "9", "font-weight": "700"
+          }, String(n.dist)));
+
+          g.appendChild(halo);
+          g.appendChild(ring);
+          g.appendChild(label);
+          g.appendChild(sub);
+          g.appendChild(milestone);
+
+          const inspectNode = () => {
+            atlasTelemetry.textContent = `Station ${n.id} (${n.name}) \u00B7 ${n.coord} \u00B7 d(A, ${n.id}) = ${n.dist}`;
+          };
+          g.addEventListener("mouseenter", inspectNode);
+          g.addEventListener("click", () => {
+            inspectNode();
+            if (!atlasState.held) toggleAtlasHold(true);
+          });
+
+          nodeLayer.appendChild(g);
+          nodeEls.set(n.id, { g, halo, ring, label, milestone, data: n });
+        }
+        atlasSvg.appendChild(nodeLayer);
+
+        return { nodeEls, edgeEls, optSegEls, hullOuter, hullInner, traveller };
+      }
+
+      function toggleAtlasHold(forceHold = null) {
+        atlasState.held = forceHold !== null ? forceHold : !atlasState.held;
+        atlasHoldBtn.textContent = atlasState.held ? "Resume Auto-Enter" : "Inspect Map";
+        if (atlasState.held) {
+          clearAtlasTimers();
+        }
+      }
+
+      function dismissAtlasIntro() {
+        if (atlasOverlay.hidden) return;
+        clearAtlasTimers();
+        atlasState.runId++;
+        atlasOverlay.classList.add("is-closing");
+        setTimeout(() => {
+          atlasOverlay.hidden = true;
+          atlasOverlay.classList.remove("is-closing");
+          if (atlasState.pendingFirstToast) {
+            atlasState.pendingFirstToast = false;
+            if (!tourState.active) {
+              showToast("New to ROUTEX? Click \"\u25B6 Auto Tour\" in the top bar for a 13-step live walkthrough.", "info");
+            }
+          }
+        }, 650);
+      }
+
+      function playAtlasAnimation(autoDismissAfter = true) {
+        clearAtlasTimers();
+        const myRun = ++atlasState.runId;
+        atlasOverlay.hidden = false;
+        atlasOverlay.classList.remove("is-closing");
+        atlasProgressFill.style.width = "0%";
+        atlasCaption.textContent = "I. Plotting cartographic survey vertices\u2026";
+        atlasTelemetry.textContent = "Click any station to inspect";
+
+        const refs = buildAtlasSvg();
+        const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+
+        const schedule = (ms, fn) => {
+          const tid = setTimeout(() => {
+            if (atlasState.runId === myRun) fn();
+          }, ms);
+          atlasState.timers.push(tid);
+        };
+
+        const illuminateStation = (id) => {
+          const item = refs.nodeEls.get(id);
+          if (!item) return;
+          item.halo.setAttribute("opacity", "1");
+          item.ring.setAttribute("stroke", "#B49356");
+          item.ring.setAttribute("fill", "#FCF8EE");
+          item.milestone.setAttribute("opacity", "1");
+        };
+
+        if (reduceMotion) {
+          for (const [, item] of refs.nodeEls) {
+            item.g.setAttribute("opacity", "1");
+            item.g.setAttribute("transform", `translate(${item.data.x}, ${item.data.y}) scale(1)`);
+          }
+          for (const e of refs.edgeEls) {
+            e.path.setAttribute("stroke-dashoffset", "0");
+            e.wg.setAttribute("opacity", "1");
+          }
+          for (const seg of refs.optSegEls) {
+            seg.goldGlow.setAttribute("stroke-dashoffset", "0");
+            seg.mainRoute.setAttribute("stroke-dashoffset", "0");
+          }
+          for (const id of ATLAS_OPT_ROUTE) illuminateStation(id);
+          refs.hullOuter.setAttribute("opacity", "1");
+          refs.hullOuter.setAttribute("stroke-dashoffset", "0");
+          refs.hullInner.setAttribute("opacity", "0.85");
+          atlasProgressFill.style.width = "100%";
+          atlasCaption.textContent = "Atlas Calibrated \u00B7 Optimal Route A \u2192 J Resolved (Cost 15)";
           return;
         }
+
+        // Stage 1: Nodes appear gradually
+        ATLAS_NODES.forEach((n, idx) => {
+          schedule(60 + idx * 75, () => {
+            const item = refs.nodeEls.get(n.id);
+            item.g.setAttribute("opacity", "1");
+            item.g.setAttribute("transform", `translate(${n.x}, ${n.y}) scale(1)`);
+            atlasProgressFill.style.width = `${Math.round(((idx + 1) / ATLAS_NODES.length) * 24)}%`;
+          });
+        });
+
+        // Stage 2: Connections draw themselves across the map
+        schedule(900, () => {
+          atlasCaption.textContent = "II. Surveying weighted connections across terrain\u2026";
+          refs.edgeEls.forEach((e, idx) => {
+            schedule(idx * 55, () => {
+              e.path.setAttribute("stroke-dashoffset", "0");
+              e.wg.setAttribute("opacity", "1");
+            });
+          });
+          atlasProgressFill.style.width = "52%";
+        });
+
+        // Stage 3 & 4: Optimal route travels & illuminates milestones
+        schedule(2050, () => {
+          atlasCaption.textContent = "III. Tracing minimum-cost route A \u2192 C \u2192 E \u2192 G \u2192 I \u2192 J\u2026";
+          refs.traveller.setAttribute("opacity", "1");
+          illuminateStation("A");
+          atlasProgressFill.style.width = "60%";
+
+          refs.optSegEls.forEach((seg, idx) => {
+            schedule(idx * 340, () => {
+              seg.goldGlow.setAttribute("stroke-dashoffset", "0");
+              seg.mainRoute.setAttribute("stroke-dashoffset", "0");
+              refs.traveller.setAttribute("cx", seg.nv.x);
+              refs.traveller.setAttribute("cy", seg.nv.y);
+              illuminateStation(seg.targetId);
+              atlasProgressFill.style.width = `${60 + Math.round(((idx + 1) / refs.optSegEls.length) * 26)}%`;
+            });
+          });
+        });
+
+        // Stage 5: Final enclosing outline around the completed network
+        schedule(3900, () => {
+          atlasCaption.textContent = "IV. Enclosing calibrated network & preparing laboratory\u2026";
+          refs.hullOuter.setAttribute("opacity", "1");
+          refs.hullOuter.setAttribute("stroke-dashoffset", "0");
+          refs.hullInner.setAttribute("opacity", "0.85");
+          atlasProgressFill.style.width = "100%";
+        });
+
+        schedule(4650, () => {
+          atlasCaption.textContent = "Atlas Calibrated \u00B7 Optimal Route A \u2192 J Resolved (Cost 15)";
+          if (autoDismissAfter && !atlasState.held) {
+            schedule(1800, () => {
+              if (!atlasState.held) dismissAtlasIntro();
+            });
+          }
+        });
+      }
+
+      document.getElementById("atlas-btn-enter").addEventListener("click", dismissAtlasIntro);
+      document.getElementById("atlas-btn-replay").addEventListener("click", () => {
+        toggleAtlasHold(false);
+        playAtlasAnimation(false);
+      });
+      atlasHoldBtn.addEventListener("click", () => toggleAtlasHold());
+      document.getElementById("btn-replay-intro").addEventListener("click", () => {
+        if (tourState.active) exitTour();
+        toggleAtlasHold(true);
+        playAtlasAnimation(false);
+      });
+
+      window.addEventListener("keydown", (evt) => {
+        if (atlasOverlay.hidden) return;
+        if (evt.key === "Escape" || evt.key === "Enter") {
+          evt.preventDefault();
+          dismissAtlasIntro();
+        }
+      });
+
+      // Entry points: ?tour=1 bypasses intro into Auto Tour; otherwise launch Cartographic Atlas Intro
+      (function initEntryExperience() {
+        const params = new URLSearchParams(window.location.search);
         try {
           if (!localStorage.getItem(TOUR_SEEN_KEY)) {
             localStorage.setItem(TOUR_SEEN_KEY, "1");
-            setTimeout(() => {
-              if (!tourState.active) {
-                showToast("New to ROUTEX? Click \"\u25B6 Auto Tour\" in the top bar for a 13-step live walkthrough.", "info");
-              }
-            }, 600);
+            atlasState.pendingFirstToast = true;
           }
         } catch (_) {}
+
+        if (params.get("tour") === "1") {
+          atlasOverlay.hidden = true;
+          setTimeout(startTour, 120);
+          return;
+        }
+        playAtlasAnimation(true);
       })();
     })();
   </script>
