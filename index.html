@@ -832,7 +832,53 @@
       }
     }
 
+    /* Guided Auto Tour */
+    .tour-spotlight-ring {
+      position: fixed;
+      z-index: 90;
+      pointer-events: none;
+      border: 2px solid var(--cyan);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 0 0 9999px rgba(4, 8, 17, 0.74), 0 0 28px rgba(34, 211, 238, 0.42);
+      transition: top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tour-card {
+      position: fixed;
+      z-index: 95;
+      width: min(410px, calc(100vw - 24px));
+      background: rgba(17, 28, 50, 0.97);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.1rem;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(10px);
+    }
+
+    .tour-progress-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(148, 163, 184, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.65rem 0 0.75rem;
+    }
+
+    .tour-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+      border-radius: 999px;
+      transition: width 0.08s linear;
+    }
+
     @media print {
+      .tour-spotlight-ring, .tour-card {
+        display: none !important;
+      }
       body {
         background: #ffffff;
         color: #111827;
@@ -925,6 +971,7 @@
         <span class="status-pill ok" id="hdr-graph-pill"><span class="dot"></span><span id="hdr-graph-summary">|V|=7 |E|=11</span></span>
         <span class="status-pill" id="hdr-dir-pill"><span id="hdr-dir-label">Undirected</span></span>
         <span class="status-pill ok" id="hdr-weight-pill"><span class="dot"></span><span id="hdr-weight-label">w &ge; 0 (Dijkstra Safe)</span></span>
+        <button class="btn btn-sm btn-primary" id="btn-auto-tour" title="Start guided 13-step interactive tour">&#9654; Auto Tour</button>
       </div>
     </div>
 
@@ -2004,6 +2051,27 @@
       </div>
     </section>
   </main>
+
+  <div id="tour-spotlight" class="tour-spotlight-ring" hidden aria-hidden="true"></div>
+  <aside id="tour-card" class="tour-card" hidden role="dialog" aria-labelledby="tour-title" aria-live="polite">
+    <div class="row" style="justify-content:space-between;margin-bottom:0.35rem;">
+      <span class="badge badge-cyan" id="tour-step-badge">Step 1 / 13</span>
+      <span class="mono" style="font-size:0.75rem;color:var(--text-muted);" id="tour-status-text">Auto-advancing</span>
+    </div>
+    <h3 id="tour-title" style="margin:0 0 0.35rem;font-size:1rem;color:#f8fafc;"></h3>
+    <p id="tour-desc" style="margin:0;font-size:0.86rem;color:var(--text-secondary);line-height:1.5;"></p>
+    <div class="tour-progress-track">
+      <div id="tour-progress-fill" class="tour-progress-fill"></div>
+    </div>
+    <div class="row" style="justify-content:space-between;">
+      <div class="row" style="gap:0.4rem;">
+        <button class="btn btn-sm" id="tour-btn-back">&larr; Back</button>
+        <button class="btn btn-sm btn-amber" id="tour-btn-pause">Pause</button>
+        <button class="btn btn-sm btn-primary" id="tour-btn-next">Next &rarr;</button>
+      </div>
+      <button class="btn btn-sm btn-danger" id="tour-btn-exit">Exit</button>
+    </div>
+  </aside>
 
   <div class="toast-region" id="toast-region" aria-live="polite"></div>
 
@@ -5367,6 +5435,373 @@
       renderTheoryLiveRep();
       renderPhysicalCompanion();
       initExhibitionTable();
+
+      /* =====================================================================
+         15. GUIDED AUTO TOUR CONTROLLER (13 INTERACTIVE STEPS)
+         ===================================================================== */
+      const TOUR_STEP_DURATION = 6500;
+      const TOUR_DEFAULT_SPEED = 650;
+      const TOUR_SEEN_KEY = "routex_tour_seen_v1";
+
+      const tourSpotlight = document.getElementById("tour-spotlight");
+      const tourCard = document.getElementById("tour-card");
+      const tourStepBadge = document.getElementById("tour-step-badge");
+      const tourStatusText = document.getElementById("tour-status-text");
+      const tourTitle = document.getElementById("tour-title");
+      const tourDesc = document.getElementById("tour-desc");
+      const tourProgressFill = document.getElementById("tour-progress-fill");
+      const tourBtnBack = document.getElementById("tour-btn-back");
+      const tourBtnPause = document.getElementById("tour-btn-pause");
+      const tourBtnNext = document.getElementById("tour-btn-next");
+      const tourBtnExit = document.getElementById("tour-btn-exit");
+
+      const tourState = {
+        active: false,
+        paused: false,
+        stepIndex: 0,
+        runId: 0,
+        rafId: null,
+        stepTimeoutId: null,
+        remainingMs: TOUR_STEP_DURATION,
+        countdownStartedAt: 0,
+        currentTarget: null
+      };
+
+      const TOUR_STEPS = [
+        {
+          title: "Overview & Central Research Question",
+          desc: "ROUTEX explores how mathematical algorithms find minimum-cost paths in weighted networks and how runtime scales as network size increases.",
+          tab: "overview",
+          target: () => document.querySelector("#view-overview .hero-card")
+        },
+        {
+          title: "Default Weighted Network Preview",
+          desc: "The live overview preview tracks the active graph G = (V, E) and highlights the optimal weighted route from Source A to Destination G (cost 13).",
+          tab: "overview",
+          target: () => document.getElementById("svg-overview")?.closest(".card")
+        },
+        {
+          title: "Graph Lab: Default Graph & Selecting Vertex B",
+          desc: "Resetting to the deterministic 7-vertex A\u2013G network and selecting Vertex B in the SVG editor opens its live properties in the Inspector.",
+          tab: "graph-lab",
+          action: () => {
+            document.getElementById("gl-btn-reset").click();
+            const bNode = document.querySelector('#svg-graph-lab [data-node-id="B"]');
+            if (bNode) {
+              bNode.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, pointerId: 1 }));
+              bNode.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerId: 1 }));
+            }
+          },
+          target: () => document.getElementById("svg-graph-lab")?.closest(".card")
+        },
+        {
+          title: "Graph Properties & Weight Safety",
+          desc: "Every edit immediately updates |V|, |E|, graph density, connected components, and the Dijkstra Safe (w \u2265 0) invariant check.",
+          tab: "graph-lab",
+          target: () => document.getElementById("gl-stat-v")?.closest(".card")
+        },
+        {
+          title: "Algorithm Visualizer: Auto-Playing Dijkstra",
+          desc: "Running Dijkstra step by step from A to G: notice how path A \u2192 C \u2192 B (cost 3) relaxes B below direct A \u2192 B (cost 4), yielding optimal cost 13.",
+          tab: "visualizer",
+          action: () => {
+            const ft = document.getElementById("viz-full-tree");
+            if (ft && ft.checked) {
+              ft.checked = false;
+              ft.dispatchEvent(new Event("change"));
+            }
+            const speedEl = document.getElementById("viz-speed");
+            speedEl.value = "140";
+            vizState.speed = 140;
+            document.getElementById("viz-speed-label").textContent = "140ms";
+            document.getElementById("viz-btn-init").click();
+            document.getElementById("viz-btn-play").click();
+          },
+          waitUntil: () => vizState.snapshots.length > 0 && vizState.cursor >= vizState.snapshots.length - 1 && vizState.timer === null,
+          waitLabel: "Playing Dijkstra steps...",
+          target: () => document.getElementById("svg-visualizer")?.closest(".card")
+        },
+        {
+          title: "Live Distance Table & Rewindable Log",
+          desc: "Each snapshot stores tentative distances, predecessors, priority-queue entries, and mathematical explanations that rewind consistently.",
+          tab: "visualizer",
+          target: () => document.getElementById("viz-dist-table")?.closest(".card")
+        },
+        {
+          title: "Algorithm Comparison: BFS (16) vs Dijkstra (13)",
+          desc: "BFS minimizes edge count (3 hops: A \u2192 B \u2192 F \u2192 G, cost 16), whereas Dijkstra minimizes total edge weight (5 hops: cost 13).",
+          tab: "comparison",
+          action: () => {
+            document.getElementById("cmp-btn-use-default").click();
+            document.getElementById("cmp-btn-run").click();
+          },
+          target: () => document.querySelector("#view-comparison .grid-3")
+        },
+        {
+          title: "Performance Lab: Live Benchmark (|V| = 10 to 400)",
+          desc: "Running genuine seeded-PRNG trials up to 400 vertices and timing Dijkstra (Heap vs Array), BFS, and A* with performance.now().",
+          tab: "performance",
+          action: () => {
+            document.querySelectorAll(".perf-size-cb, .perf-alg-cb").forEach((cb) => { cb.checked = true; });
+            document.getElementById("perf-btn-run").click();
+          },
+          waitUntil: () => (document.getElementById("perf-status-badge")?.textContent || "").startsWith("Completed"),
+          waitLabel: "Running live benchmarks up to 400 vertices...",
+          target: () => document.getElementById("svg-chart-time")?.closest(".card")
+        },
+        {
+          title: "Empirical Complexity Normalization",
+          desc: "Dividing measured median time by (V + E) log\u2082 V tests practical scaling against the theoretical O((V + E) log V) bound.",
+          tab: "performance",
+          target: () => document.getElementById("svg-chart-norm")?.closest(".card")
+        },
+        {
+          title: "Mathematical Theory: Live Adjacency Structures",
+          desc: "Inspect the active graph directly as an O(V + E) Adjacency List or an O(V\u00B2) Adjacency Matrix alongside formal relaxation proofs.",
+          tab: "theory",
+          target: () => document.getElementById("th-live-rep")?.closest(".card")
+        },
+        {
+          title: "Negative-Weight Failure Demo & Bellman-Ford",
+          desc: "On A \u2192 B (4), A \u2192 C (5), C \u2192 B (-3), Dijkstra finalizes B too early (wrong cost 4), while Bellman-Ford relaxes all edges to find cost 2.",
+          tab: "theory",
+          action: () => {
+            document.getElementById("th-btn-neg-demo").click();
+          },
+          target: () => document.getElementById("th-neg-demo-output")
+        },
+        {
+          title: "Physical Model Companion",
+          desc: "Build a tactile cardboard-and-string board matching the exact digital graph, complete with printable edge list and judge pitch script.",
+          tab: "physical",
+          action: () => {
+            document.getElementById("phys-btn-sync-current").click();
+          },
+          target: () => document.getElementById("svg-physical")?.closest(".card")
+        },
+        {
+          title: "Exhibition Presentation & Imported Measurements",
+          desc: "Live measurements from the Performance Lab are imported directly into the Exhibition Report table, ready for print or CSV/JSON export.",
+          tab: "exhibition",
+          action: () => {
+            document.getElementById("exh-btn-import").click();
+          },
+          target: () => document.getElementById("exh-results-tbody")?.closest(".card")
+        }
+      ];
+
+      function clearTourTimers() {
+        if (tourState.rafId !== null) {
+          cancelAnimationFrame(tourState.rafId);
+          tourState.rafId = null;
+        }
+        if (tourState.stepTimeoutId !== null) {
+          clearTimeout(tourState.stepTimeoutId);
+          tourState.stepTimeoutId = null;
+        }
+      }
+
+      function positionTourUI(targetEl) {
+        if (!tourState.active) return;
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const pad = 6;
+
+        if (targetEl && targetEl.isConnected) {
+          const r = targetEl.getBoundingClientRect();
+          tourSpotlight.hidden = false;
+          tourSpotlight.style.top = `${Math.max(4, r.top - pad)}px`;
+          tourSpotlight.style.left = `${Math.max(4, r.left - pad)}px`;
+          tourSpotlight.style.width = `${Math.min(vw - 8, r.width + pad * 2)}px`;
+          tourSpotlight.style.height = `${Math.min(vh - 8, r.height + pad * 2)}px`;
+
+          const cardRect = tourCard.getBoundingClientRect();
+          const cw = cardRect.width || Math.min(410, vw - 24);
+          const ch = cardRect.height || 210;
+
+          let top = r.bottom + 14;
+          if (top + ch > vh - 12) {
+            top = r.top - ch - 14;
+          }
+          if (top < 12) {
+            top = Math.max(12, vh - ch - 14);
+          }
+          let left = Math.min(Math.max(12, r.left), vw - cw - 12);
+          tourCard.style.top = `${Math.round(top)}px`;
+          tourCard.style.left = `${Math.round(left)}px`;
+        } else {
+          tourSpotlight.hidden = true;
+          tourCard.style.top = `${Math.max(16, vh - 240)}px`;
+          tourCard.style.left = `${Math.max(12, (vw - 410) / 2)}px`;
+        }
+      }
+
+      function updateTourButtons() {
+        tourBtnBack.disabled = tourState.stepIndex <= 0;
+        tourBtnPause.textContent = tourState.paused ? "Resume" : "Pause";
+        tourBtnNext.textContent = tourState.stepIndex >= TOUR_STEPS.length - 1 ? "Finish" : "Next \u2192";
+      }
+
+      function startCountdown(durationMs) {
+        clearTourTimers();
+        tourState.remainingMs = durationMs;
+        tourState.countdownStartedAt = performance.now();
+        tourStatusText.textContent = tourState.paused ? "Paused" : "Auto-advancing";
+
+        if (tourState.paused) return;
+
+        const tick = (now) => {
+          if (!tourState.active || tourState.paused) return;
+          const elapsed = now - tourState.countdownStartedAt;
+          const pct = Math.min(100, ((TOUR_STEP_DURATION - (tourState.remainingMs - elapsed)) / TOUR_STEP_DURATION) * 100);
+          tourProgressFill.style.width = `${pct}%`;
+          if (elapsed >= tourState.remainingMs) {
+            goToTourStep(tourState.stepIndex + 1);
+            return;
+          }
+          tourState.rafId = requestAnimationFrame(tick);
+        };
+        tourState.rafId = requestAnimationFrame(tick);
+      }
+
+      async function goToTourStep(index) {
+        if (!tourState.active) return;
+        if (index >= TOUR_STEPS.length) {
+          exitTour();
+          return;
+        }
+        const bounded = Math.max(0, index);
+        const myRunId = ++tourState.runId;
+        clearTourTimers();
+        stopVizTimer();
+
+        tourState.stepIndex = bounded;
+        const step = TOUR_STEPS[bounded];
+
+        switchTab(step.tab);
+        if (typeof step.action === "function") {
+          step.action();
+        }
+
+        const targetEl = typeof step.target === "function" ? step.target() : null;
+        tourState.currentTarget = targetEl;
+
+        tourStepBadge.textContent = `Step ${bounded + 1} / ${TOUR_STEPS.length}`;
+        tourTitle.textContent = step.title;
+        tourDesc.textContent = step.desc;
+        tourProgressFill.style.width = "0%";
+        tourCard.hidden = false;
+        updateTourButtons();
+
+        if (targetEl && typeof targetEl.scrollIntoView === "function") {
+          const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+          targetEl.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+        }
+        await new Promise((r) => setTimeout(r, 80));
+        if (!tourState.active || tourState.runId !== myRunId) return;
+        positionTourUI(targetEl);
+
+        if (typeof step.waitUntil === "function") {
+          tourStatusText.textContent = step.waitLabel || "Running live step...";
+          while (!step.waitUntil()) {
+            if (!tourState.active || tourState.runId !== myRunId) return;
+            positionTourUI(targetEl);
+            await new Promise((r) => setTimeout(r, 120));
+          }
+          if (!tourState.active || tourState.runId !== myRunId) return;
+          positionTourUI(targetEl);
+        }
+
+        startCountdown(TOUR_STEP_DURATION);
+      }
+
+      function startTour() {
+        try { localStorage.setItem(TOUR_SEEN_KEY, "1"); } catch (_) {}
+        tourState.active = true;
+        tourState.paused = false;
+        tourCard.hidden = false;
+        goToTourStep(0);
+      }
+
+      function exitTour() {
+        if (!tourState.active) return;
+        tourState.active = false;
+        tourState.paused = false;
+        tourState.runId++;
+        clearTourTimers();
+        stopVizTimer();
+
+        // Reset Visualizer playback speed back to default
+        const speedEl = document.getElementById("viz-speed");
+        if (speedEl) {
+          speedEl.value = String(TOUR_DEFAULT_SPEED);
+          vizState.speed = TOUR_DEFAULT_SPEED;
+          document.getElementById("viz-speed-label").textContent = `${TOUR_DEFAULT_SPEED}ms`;
+        }
+
+        tourSpotlight.hidden = true;
+        tourCard.hidden = true;
+        switchTab("overview");
+      }
+
+      document.getElementById("btn-auto-tour").addEventListener("click", startTour);
+      tourBtnBack.addEventListener("click", () => goToTourStep(tourState.stepIndex - 1));
+      tourBtnNext.addEventListener("click", () => goToTourStep(tourState.stepIndex + 1));
+      tourBtnExit.addEventListener("click", exitTour);
+      tourBtnPause.addEventListener("click", () => {
+        if (!tourState.active) return;
+        if (tourState.paused) {
+          tourState.paused = false;
+          updateTourButtons();
+          startCountdown(tourState.remainingMs);
+        } else {
+          const elapsed = performance.now() - tourState.countdownStartedAt;
+          tourState.remainingMs = Math.max(200, tourState.remainingMs - elapsed);
+          tourState.paused = true;
+          clearTourTimers();
+          tourStatusText.textContent = "Paused";
+          updateTourButtons();
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        if (tourState.active) positionTourUI(tourState.currentTarget);
+      });
+      window.addEventListener("scroll", () => {
+        if (tourState.active) positionTourUI(tourState.currentTarget);
+      }, { passive: true });
+      window.addEventListener("keydown", (evt) => {
+        if (!tourState.active) return;
+        if (evt.key === "Escape") {
+          evt.preventDefault();
+          exitTour();
+        } else if (evt.key === "ArrowRight") {
+          evt.preventDefault();
+          goToTourStep(tourState.stepIndex + 1);
+        } else if (evt.key === "ArrowLeft") {
+          evt.preventDefault();
+          goToTourStep(tourState.stepIndex - 1);
+        }
+      });
+
+      // Entry points: ?tour=1 auto-starts, otherwise first-time visitors see a hint toast
+      (function initTourEntry() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("tour") === "1") {
+          setTimeout(startTour, 120);
+          return;
+        }
+        try {
+          if (!localStorage.getItem(TOUR_SEEN_KEY)) {
+            localStorage.setItem(TOUR_SEEN_KEY, "1");
+            setTimeout(() => {
+              if (!tourState.active) {
+                showToast("New to ROUTEX? Click \"\u25B6 Auto Tour\" in the top bar for a 13-step live walkthrough.", "info");
+              }
+            }, 600);
+          }
+        } catch (_) {}
+      })();
     })();
   </script>
 </body>
