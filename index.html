@@ -876,237 +876,276 @@
     }
 
     /* =====================================================================
-       CARTOGRAPHIC INITIALIZATION / ATLAS OPENING SCREEN
+       MATHEMATICAL FESTIVAL & SCIENCE MUSEUM ENTRANCE SCREEN (10s)
        ===================================================================== */
-    .atlas-intro {
+    .festival-intro {
       position: fixed;
       inset: 0;
       z-index: 200;
-      background-color: #F4F0E6;
+      background-color: #FBF9F4;
       background-image:
-        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.48), rgba(180, 147, 86, 0.08) 68%, rgba(23, 61, 50, 0.1) 100%),
-        linear-gradient(to right, rgba(130, 150, 135, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(130, 150, 135, 0.08) 1px, transparent 1px);
-      background-size: 100% 100%, 48px 48px, 48px 48px;
-      color: #282C29;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(0.75rem, 2.5vw, 2rem);
-      overflow-y: auto;
+        radial-gradient(circle at 16% 20%, rgba(37, 99, 235, 0.12), transparent 42%),
+        radial-gradient(circle at 86% 18%, rgba(250, 204, 21, 0.16), transparent 40%),
+        radial-gradient(circle at 82% 82%, rgba(139, 92, 246, 0.12), transparent 44%),
+        radial-gradient(circle at 18% 82%, rgba(20, 184, 166, 0.12), transparent 42%),
+        radial-gradient(circle at 50% 50%, rgba(251, 113, 133, 0.08), transparent 55%),
+        radial-gradient(rgba(37, 99, 235, 0.12) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+      color: #1E293B;
+      overflow: hidden;
       opacity: 1;
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
     }
 
-    .atlas-intro.is-closing {
+    .festival-intro.is-closing {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
 
-    .atlas-intro[hidden] {
+    .festival-intro[hidden] {
       display: none !important;
     }
 
-    .atlas-folio {
-      position: relative;
-      width: min(1120px, 100%);
-      background: rgba(244, 240, 230, 0.94);
-      border: 1.5px solid #173D32;
-      outline: 1px solid rgba(180, 147, 86, 0.65);
-      outline-offset: 6px;
-      padding: clamp(1rem, 2.4vw, 1.85rem) clamp(1rem, 3vw, 2.25rem);
-      box-shadow: 0 24px 64px rgba(23, 61, 50, 0.14), inset 0 0 0 1px rgba(130, 150, 135, 0.32);
-    }
-
-    .atlas-folio-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #829687;
-      border-bottom: 1px solid rgba(130, 150, 135, 0.4);
-      padding-bottom: 0.6rem;
-      margin-bottom: 1rem;
-    }
-
-    .atlas-folio-bar strong {
-      color: #173D32;
-      font-weight: 700;
-    }
-
-    .atlas-title-block {
-      text-align: center;
-      margin-bottom: 0.9rem;
-    }
-
-    .atlas-title {
-      margin: 0;
-      font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", serif;
-      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-indent: 0.2em;
-      color: #173D32;
-      line-height: 1.08;
-    }
-
-    .atlas-subtitle {
-      margin: 0.35rem auto 0;
-      font-size: clamp(0.84rem, 1.4vw, 1rem);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #282C29;
-      font-weight: 500;
-    }
-
-    .atlas-rule {
-      width: min(260px, 60%);
-      height: 1px;
-      margin: 0.7rem auto 0;
-      background: linear-gradient(90deg, transparent, #B49356, #173D32, #B49356, transparent);
-    }
-
-    .atlas-map-frame {
-      position: relative;
-      border: 1px solid rgba(23, 61, 50, 0.35);
-      background:
-        radial-gradient(circle at 52% 48%, rgba(255, 255, 255, 0.55), rgba(244, 240, 230, 0.85) 75%);
-      padding: 0.35rem;
-      margin-bottom: 0.95rem;
-    }
-
-    .atlas-map-frame::before {
-      content: "";
+    .festival-canvas {
       position: absolute;
-      inset: 4px;
-      border: 1px solid rgba(180, 147, 86, 0.35);
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
       pointer-events: none;
     }
 
-    .atlas-map-frame svg {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 430px;
-      user-select: none;
-    }
-
-    .atlas-footer {
+    .festival-top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 6;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      padding-top: 0.5rem;
-      border-top: 1px solid rgba(130, 150, 135, 0.4);
+      padding: clamp(0.9rem, 2.2vw, 1.5rem) clamp(1.1rem, 3vw, 2.4rem);
+      pointer-events: none;
     }
 
-    .atlas-progress-wrap {
-      flex: 1 1 280px;
-      min-width: 220px;
-    }
-
-    .atlas-status-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.75rem;
-      font-size: 0.82rem;
-      color: #282C29;
-      margin-bottom: 0.38rem;
-    }
-
-    .atlas-status-caption {
-      font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
-      font-style: italic;
-      color: #173D32;
-      font-size: 0.92rem;
-    }
-
-    .atlas-telemetry {
-      font-family: var(--font-mono);
+    .festival-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(37, 99, 235, 0.25);
+      border-radius: 999px;
+      padding: 0.36rem 0.9rem;
       font-size: 0.74rem;
-      color: #829687;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #2563EB;
+      box-shadow: 0 6px 18px rgba(30, 41, 59, 0.07);
     }
 
-    .atlas-hairline-track {
-      width: 100%;
-      height: 3px;
-      background: rgba(130, 150, 135, 0.25);
-      overflow: hidden;
+    .festival-badge-dots {
+      display: inline-flex;
+      gap: 4px;
     }
 
-    .atlas-hairline-fill {
+    .festival-badge-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .festival-skip-btn {
+      pointer-events: auto;
+      appearance: none;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(139, 92, 246, 0.35);
+      color: #334155;
+      padding: 0.42rem 1rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(30, 41, 59, 0.07);
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .festival-skip-btn:hover {
+      transform: translateY(-1px);
+      background: #2563EB;
+      border-color: #2563EB;
+      color: #FFFFFF;
+    }
+
+    .festival-center-stage {
+      position: relative;
+      z-index: 5;
       height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #829687, #173D32 65%, #B49356);
-      transition: width 0.22s ease-out;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4.5rem clamp(1rem, 4vw, 2.5rem) 5.5rem;
+      pointer-events: none;
     }
 
-    .atlas-actions {
+    .festival-plaque {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid rgba(37, 99, 235, 0.16);
+      border-radius: 28px;
+      padding: clamp(1.4rem, 3.2vw, 2.5rem) clamp(1.6rem, 4.5vw, 3.6rem);
+      box-shadow:
+        0 24px 60px rgba(37, 99, 235, 0.12),
+        0 8px 24px rgba(139, 92, 246, 0.08);
+      max-width: min(740px, 100%);
+    }
+
+    .festival-logo {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(0.18rem, 0.8vw, 0.45rem);
+      font-size: clamp(2.8rem, 7.6vw, 5.4rem);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      line-height: 1.02;
+    }
+
+    .festival-letter {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(24px) scale(0.72) rotate(-6deg);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    .festival-letter.is-in {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(0deg);
+    }
+
+    .festival-subtitle {
+      margin: 0.65rem auto 0;
+      font-size: clamp(0.78rem, 1.35vw, 0.96rem);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #475569;
+    }
+
+    .festival-divider {
+      width: min(260px, 65%);
+      height: 4px;
+      margin: 1rem auto;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563EB, #14B8A6, #FACC15, #F97316, #FB7185, #8B5CF6);
+    }
+
+    .festival-message {
+      margin: 0;
+      font-size: clamp(1rem, 1.9vw, 1.32rem);
+      font-weight: 600;
+      color: #0F172A;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .festival-message.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .festival-action-row {
+      margin-top: 1.35rem;
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      justify-content: center;
+      gap: 0.75rem;
       flex-wrap: wrap;
     }
 
-    .atlas-btn {
+    .festival-enter-btn {
+      pointer-events: auto;
       appearance: none;
-      border: 1px solid rgba(23, 61, 50, 0.38);
-      background: transparent;
-      color: #173D32;
-      padding: 0.5rem 0.95rem;
-      font-size: 0.83rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
+      border: none;
+      background: linear-gradient(135deg, #2563EB, #8B5CF6 55%, #14B8A6);
+      color: #FFFFFF;
+      padding: 0.78rem 2rem;
+      font-size: 0.94rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      border-radius: 3px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.28);
+      opacity: 0;
+      transform: translateY(10px) scale(0.95);
+      visibility: hidden;
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, visibility 0.55s ease;
     }
 
-    .atlas-btn:hover {
-      background: rgba(180, 147, 86, 0.14);
-      border-color: #B49356;
+    .festival-enter-btn.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      visibility: visible;
     }
 
-    .atlas-btn-primary {
-      background: #173D32;
-      color: #F4F0E6;
-      border-color: #173D32;
+    .festival-enter-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 34px rgba(139, 92, 246, 0.34);
     }
 
-    .atlas-btn-primary:hover {
-      background: #1f5042;
-      border-color: #B49356;
-      color: #ffffff;
+    .festival-bottom-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 6;
+      padding: 0 clamp(1.25rem, 4vw, 3rem) clamp(1.1rem, 2.8vw, 1.85rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      pointer-events: none;
     }
 
-    .atlas-node-group {
-      cursor: pointer;
-      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    .festival-progress-meta {
+      width: min(480px, 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #475569;
     }
 
-    .atlas-edge-path {
-      transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    .festival-progress-track {
+      width: min(480px, 100%);
+      height: 7px;
+      background: rgba(148, 163, 184, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
     }
 
-    .atlas-opt-path {
-      transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-    }
-
-    .atlas-hull-path {
-      transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    .festival-progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563EB, #14B8A6, #FACC15, #F97316, #FB7185, #8B5CF6);
     }
 
     @media print {
-      .atlas-intro, .tour-spotlight-ring, .tour-card {
+      .festival-intro, .tour-spotlight-ring, .tour-card {
         display: none !important;
       }
       body {
@@ -1180,42 +1219,52 @@
 </head>
 <body>
   <!-- ============================================================
-       CARTOGRAPHIC INITIALIZATION / ATLAS OPENING SCREEN
+       MATHEMATICAL FESTIVAL & SCIENCE MUSEUM ENTRANCE SCREEN (10s)
        ============================================================ -->
-  <div id="atlas-intro" class="atlas-intro" role="dialog" aria-modal="true" aria-labelledby="atlas-main-title">
-    <div class="atlas-folio">
-      <div class="atlas-folio-bar">
-        <span><strong>Folio I</strong> &middot; Weighted Network Cartography</span>
-        <span>Survey Grid &middot; G = (V, E)</span>
-        <span><strong>Scale 1 : 25,000</strong> &middot; Optimal Path Atlas</span>
-      </div>
+  <div id="festival-intro" class="festival-intro" role="dialog" aria-modal="true" aria-labelledby="festival-main-title">
+    <svg id="svg-festival-canvas" class="festival-canvas" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
 
-      <div class="atlas-title-block">
-        <h1 id="atlas-main-title" class="atlas-title">ROUTEX</h1>
-        <p class="atlas-subtitle">A Mathematical Modelling &amp; Network Optimization Laboratory</p>
-        <div class="atlas-rule" aria-hidden="true"></div>
-      </div>
+    <div class="festival-top-bar">
+      <span class="festival-badge">
+        <span class="festival-badge-dots" aria-hidden="true">
+          <span style="background:#2563EB;"></span>
+          <span style="background:#FACC15;"></span>
+          <span style="background:#FB7185;"></span>
+          <span style="background:#14B8A6;"></span>
+          <span style="background:#8B5CF6;"></span>
+          <span style="background:#F97316;"></span>
+        </span>
+        Interactive Mathematics Exhibition
+      </span>
+      <button id="festival-btn-skip" class="festival-skip-btn" type="button">Skip Intro &rarr;</button>
+    </div>
 
-      <div class="atlas-map-frame">
-        <svg id="svg-atlas-intro" viewBox="0 0 960 440" aria-label="Animated cartographic shortest-path network map"></svg>
-      </div>
-
-      <div class="atlas-footer">
-        <div class="atlas-progress-wrap">
-          <div class="atlas-status-row">
-            <span class="atlas-status-caption" id="atlas-status-caption">I. Plotting survey vertices&hellip;</span>
-            <span class="atlas-telemetry" id="atlas-telemetry">Click any station to inspect</span>
-          </div>
-          <div class="atlas-hairline-track">
-            <div class="atlas-hairline-fill" id="atlas-progress-fill"></div>
-          </div>
+    <div class="festival-center-stage">
+      <div class="festival-plaque">
+        <h1 id="festival-main-title" class="festival-logo" aria-label="ROUTEX">
+          <span class="festival-letter" style="color:#2563EB;">R</span>
+          <span class="festival-letter" style="color:#FB7185;">O</span>
+          <span class="festival-letter" style="color:#F59E0B;">U</span>
+          <span class="festival-letter" style="color:#14B8A6;">T</span>
+          <span class="festival-letter" style="color:#8B5CF6;">E</span>
+          <span class="festival-letter" style="color:#F97316;">X</span>
+        </h1>
+        <p class="festival-subtitle">Mathematical Modelling &amp; Network Optimization Laboratory</p>
+        <div class="festival-divider" aria-hidden="true"></div>
+        <p id="festival-message" class="festival-message">Preparing a world of mathematical possibilities&hellip;</p>
+        <div class="festival-action-row">
+          <button id="festival-btn-enter" class="festival-enter-btn" type="button">Enter ROUTEX &rarr;</button>
         </div>
+      </div>
+    </div>
 
-        <div class="atlas-actions">
-          <button class="atlas-btn" id="atlas-btn-replay" type="button">Replay Map</button>
-          <button class="atlas-btn" id="atlas-btn-hold" type="button">Inspect Map</button>
-          <button class="atlas-btn atlas-btn-primary" id="atlas-btn-enter" type="button">Enter Laboratory &rarr;</button>
-        </div>
+    <div class="festival-bottom-bar">
+      <div class="festival-progress-meta">
+        <span id="festival-stage-label">Discovering geometric patterns&hellip;</span>
+        <span id="festival-timer-label" class="mono">0.0s / 10.0s</span>
+      </div>
+      <div class="festival-progress-track">
+        <div id="festival-progress-fill" class="festival-progress-fill"></div>
       </div>
     </div>
   </div>
@@ -1242,7 +1291,7 @@
         <span class="status-pill ok" id="hdr-graph-pill"><span class="dot"></span><span id="hdr-graph-summary">|V|=7 |E|=11</span></span>
         <span class="status-pill" id="hdr-dir-pill"><span id="hdr-dir-label">Undirected</span></span>
         <span class="status-pill ok" id="hdr-weight-pill"><span class="dot"></span><span id="hdr-weight-label">w &ge; 0 (Dijkstra Safe)</span></span>
-        <button class="btn btn-sm" id="btn-replay-intro" title="Open Cartographic Atlas Intro">Atlas Intro</button>
+        <button class="btn btn-sm" id="btn-replay-intro" title="Replay Mathematical Festival Intro">Festival Intro</button>
         <button class="btn btn-sm btn-primary" id="btn-auto-tour" title="Start guided 13-step interactive tour">&#9654; Auto Tour</button>
       </div>
     </div>
@@ -6057,379 +6106,457 @@
       });
 
       /* =====================================================================
-         16. CARTOGRAPHIC INITIALIZATION / ATLAS OPENING SCREEN
+         16. MATHEMATICAL FESTIVAL & SCIENCE MUSEUM ENTRANCE ENGINE (10s)
          ===================================================================== */
-      const atlasOverlay = document.getElementById("atlas-intro");
-      const atlasSvg = document.getElementById("svg-atlas-intro");
-      const atlasCaption = document.getElementById("atlas-status-caption");
-      const atlasTelemetry = document.getElementById("atlas-telemetry");
-      const atlasProgressFill = document.getElementById("atlas-progress-fill");
-      const atlasHoldBtn = document.getElementById("atlas-btn-hold");
+      const festOverlay = document.getElementById("festival-intro");
+      const festSvg = document.getElementById("svg-festival-canvas");
+      const festLetters = [...document.querySelectorAll(".festival-letter")];
+      const festMessage = document.getElementById("festival-message");
+      const festEnterBtn = document.getElementById("festival-btn-enter");
+      const festSkipBtn = document.getElementById("festival-btn-skip");
+      const festStageLabel = document.getElementById("festival-stage-label");
+      const festTimerLabel = document.getElementById("festival-timer-label");
+      const festProgressFill = document.getElementById("festival-progress-fill");
 
-      const ATLAS_NODES = [
-        { id: "A", name: "Origin",        coord: "28\u00B036'N 77\u00B011'E", x: 115, y: 235, dist: 0 },
-        { id: "B", name: "North Ridge",   coord: "28\u00B039'N 77\u00B013'E", x: 230, y: 115, dist: 5 },
-        { id: "C", name: "Lower Ford",    coord: "28\u00B034'N 77\u00B013'E", x: 255, y: 315, dist: 3 },
-        { id: "D", name: "High Pass",     coord: "28\u00B039'N 77\u00B016'E", x: 395, y: 130, dist: 9 },
-        { id: "E", name: "Central Vale",  coord: "28\u00B036'N 77\u00B016'E", x: 415, y: 255, dist: 6 },
-        { id: "F", name: "South Basin",   coord: "28\u00B033'N 77\u00B017'E", x: 455, y: 365, dist: 8 },
-        { id: "G", name: "East Spire",    coord: "28\u00B038'N 77\u00B019'E", x: 585, y: 175, dist: 10 },
-        { id: "H", name: "Terrace",       coord: "28\u00B034'N 77\u00B020'E", x: 605, y: 315, dist: 12 },
-        { id: "I", name: "Meridian Gate", coord: "28\u00B036'N 77\u00B022'E", x: 735, y: 245, dist: 13 },
-        { id: "J", name: "Terminus",      coord: "28\u00B037'N 77\u00B024'E", x: 845, y: 195, dist: 15 }
-      ];
+      const FEST_DURATION_MS = 10000;
+      const FEST_COLORS = ["#2563EB", "#FACC15", "#FB7185", "#8B5CF6", "#14B8A6", "#F97316"];
 
-      const ATLAS_EDGES = [
-        { u: "A", v: "B", w: 5, bend: -28 },
-        { u: "A", v: "C", w: 3, bend: 24 },
-        { u: "A", v: "E", w: 9, bend: 0 },
-        { u: "B", v: "D", w: 4, bend: 0 },
-        { u: "B", v: "E", w: 6, bend: -18 },
-        { u: "C", v: "E", w: 3, bend: 22 },
-        { u: "C", v: "F", w: 5, bend: 26 },
-        { u: "D", v: "E", w: 4, bend: 0 },
-        { u: "D", v: "G", w: 5, bend: -24 },
-        { u: "E", v: "G", w: 4, bend: 0 },
-        { u: "E", v: "H", w: 6, bend: 18 },
-        { u: "F", v: "H", w: 4, bend: 0 },
-        { u: "G", v: "I", w: 3, bend: 0 },
-        { u: "G", v: "J", w: 7, bend: -30 },
-        { u: "H", v: "I", w: 5, bend: 22 },
-        { u: "I", v: "J", w: 2, bend: -16 }
-      ];
-
-      const ATLAS_OPT_ROUTE = ["A", "C", "E", "G", "I", "J"];
-
-      const atlasState = {
-        runId: 0,
-        timers: [],
-        held: false,
-        pendingFirstToast: false
+      const festState = {
+        active: false,
+        autoClose: true,
+        rafId: null,
+        startTime: 0,
+        targetMx: 0,
+        targetMy: 0,
+        mx: 0,
+        my: 0,
+        pendingFirstToast: false,
+        lettersShown: false,
+        messageShown: false,
+        enterShown: false,
+        els: null
       };
 
-      function clearAtlasTimers() {
-        for (const t of atlasState.timers) clearTimeout(t);
-        atlasState.timers = [];
+      const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+      const smoothstep = (e0, e1, x) => {
+        const t = clamp01((x - e0) / (e1 - e0));
+        return t * t * (3 - 2 * t);
+      };
+
+      function regularPolygonPoints(cx, cy, radius, sides, angleRad) {
+        const pts = [];
+        for (let i = 0; i < sides; i++) {
+          const a = angleRad + (i * 2 * Math.PI) / sides;
+          pts.push(`${(cx + radius * Math.cos(a)).toFixed(1)},${(cy + radius * Math.sin(a)).toFixed(1)}`);
+        }
+        return pts.join(" ");
       }
 
-      function atlasEdgeGeometry(uNode, vNode, bend) {
-        const dx = vNode.x - uNode.x;
-        const dy = vNode.y - uNode.y;
-        const len = Math.hypot(dx, dy) || 1;
-        const px = -dy / len;
-        const py = dx / len;
-        if (!bend) {
-          return {
-            d: `M ${uNode.x} ${uNode.y} L ${vNode.x} ${vNode.y}`,
-            lx: (uNode.x + vNode.x) / 2 + px * 11,
-            ly: (uNode.y + vNode.y) / 2 + py * 11,
-            approxLen: len
-          };
+      function buildSpiralPath(cx, cy, maxR, turns, angleOffset, progress) {
+        const steps = 110;
+        const maxTheta = turns * 2 * Math.PI * clamp01(progress);
+        if (maxTheta < 0.05) return "";
+        let d = "";
+        for (let i = 0; i <= steps; i++) {
+          const t = (i / steps) * maxTheta;
+          const r = (t / (turns * 2 * Math.PI)) * maxR;
+          const x = cx + r * Math.cos(t + angleOffset);
+          const y = cy + r * Math.sin(t + angleOffset);
+          d += `${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)} `;
         }
-        const mx = (uNode.x + vNode.x) / 2 + px * bend;
-        const my = (uNode.y + vNode.y) / 2 + py * bend;
-        return {
-          d: `M ${uNode.x} ${uNode.y} Q ${mx} ${my} ${vNode.x} ${vNode.y}`,
-          lx: 0.25 * uNode.x + 0.5 * mx + 0.25 * vNode.x,
-          ly: 0.25 * uNode.y + 0.5 * my + 0.25 * vNode.y,
-          approxLen: len * 1.15
+        return d;
+      }
+
+      function buildWavePath(baseY, amp, freq, phase, xStart = 0, xEnd = 1600) {
+        const steps = 60;
+        let d = "";
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps;
+          const x = xStart + u * (xEnd - xStart);
+          const y = baseY + Math.sin(u * Math.PI * freq + phase) * amp
+            + Math.cos(u * Math.PI * (freq * 1.7) - phase * 0.7) * (amp * 0.35);
+          d += `${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)} `;
+        }
+        return d;
+      }
+
+      const FEST_SYMBOLS = [
+        { text: "\u2211", x: 145, y: 170, color: "#2563EB", size: 34, speed: 0.7, phase: 0.2 },
+        { text: "\u03C0", x: 350, y: 120, color: "#FB7185", size: 32, sizeScale: 1, speed: 0.9, phase: 1.1 },
+        { text: "\u221E", x: 1255, y: 125, color: "#8B5CF6", size: 34, speed: 0.8, phase: 2.0 },
+        { text: "\u0394", x: 1445, y: 200, color: "#14B8A6", size: 30, speed: 1.0, phase: 0.6 },
+        { text: "\u222B", x: 110, y: 690, color: "#F97316", size: 36, speed: 0.75, phase: 1.8 },
+        { text: "\u221A", x: 1485, y: 665, color: "#2563EB", size: 32, speed: 0.85, phase: 2.7 },
+        { text: "\u03B8", x: 310, y: 745, color: "#8B5CF6", size: 28, speed: 0.95, phase: 3.4 },
+        { text: "\u03BB", x: 1295, y: 745, color: "#FB7185", size: 28, speed: 0.88, phase: 4.1 },
+        { text: "G = (V, E)", x: 245, y: 265, color: "#14B8A6", size: 17, mono: true, speed: 0.6, phase: 0.9 },
+        { text: "a\u00B2 + b\u00B2 = c\u00B2", x: 1335, y: 270, color: "#F97316", size: 17, mono: true, speed: 0.65, phase: 2.4 },
+        { text: "e^{i\u03C0} + 1 = 0", x: 215, y: 625, color: "#8B5CF6", size: 16, mono: true, speed: 0.7, phase: 1.5 },
+        { text: "O((V+E) log V)", x: 1360, y: 615, color: "#2563EB", size: 16, mono: true, speed: 0.62, phase: 3.1 },
+        { text: "d(v) = min(d(v), d(u) + w)", x: 800, y: 108, color: "#14B8A6", size: 16, mono: true, speed: 0.55, phase: 0.5 }
+      ];
+
+      // Playful Museum Pattern-Finding Puzzle Stations across the outer arc
+      const PUZZLE_STATIONS = [
+        { x: 165, y: 790, color: "#2563EB", shape: "circle", label: "Start" },
+        { x: 385, y: 735, color: "#FACC15", shape: "triangle", label: "3" },
+        { x: 595, y: 785, color: "#FB7185", shape: "square", label: "5" },
+        { x: 800, y: 730, color: "#8B5CF6", shape: "diamond", label: "2" },
+        { x: 1020, y: 785, color: "#F97316", shape: "pentagon", label: "4" },
+        { x: 1235, y: 735, color: "#14B8A6", shape: "hexagon", label: "1" },
+        { x: 1435, y: 790, color: "#2563EB", shape: "star", label: "Goal!" }
+      ];
+
+      const PUZZLE_ALT_EDGES = [
+        [0, 2], [1, 3], [2, 4], [3, 5], [4, 6]
+      ];
+      const PUZZLE_WIN_PATH = [0, 1, 3, 5, 6];
+
+      function initFestivalSvg() {
+        festSvg.innerHTML = "";
+        const defs = svgEl("defs");
+
+        const makeGrad = (id, colors) => {
+          const g = svgEl("linearGradient", { id, x1: "0%", y1: "0%", x2: "100%", y2: "0%" });
+          colors.forEach(([off, col]) => g.appendChild(svgEl("stop", { offset: off, "stop-color": col })));
+          return g;
+        };
+
+        defs.appendChild(makeGrad("fest-grad-spiral-l", [["0%", "#8B5CF6"], ["50%", "#2563EB"], ["100%", "#14B8A6"]]));
+        defs.appendChild(makeGrad("fest-grad-spiral-r", [["0%", "#F97316"], ["50%", "#FB7185"], ["100%", "#FACC15"]]));
+        defs.appendChild(makeGrad("fest-grad-win-path", [["0%", "#14B8A6"], ["50%", "#2563EB"], ["100%", "#8B5CF6"]]));
+        festSvg.appendChild(defs);
+
+        // Layer 1: Harmonic Waves
+        const waveLayer = svgEl("g");
+        const wave1 = svgEl("path", { fill: "none", stroke: "rgba(37, 99, 235, 0.25)", "stroke-width": "3", "stroke-linecap": "round" });
+        const wave2 = svgEl("path", { fill: "none", stroke: "rgba(251, 113, 133, 0.25)", "stroke-width": "2.6", "stroke-linecap": "round" });
+        const wave3 = svgEl("path", { fill: "none", stroke: "rgba(20, 184, 166, 0.26)", "stroke-width": "2.4", "stroke-dasharray": "8 8", "stroke-linecap": "round" });
+        waveLayer.appendChild(wave1);
+        waveLayer.appendChild(wave2);
+        waveLayer.appendChild(wave3);
+        festSvg.appendChild(waveLayer);
+
+        // Layer 2: Expanding Concentric Circles
+        const rippleCenters = [
+          { x: 230, y: 440, color: "#2563EB" },
+          { x: 1370, y: 430, color: "#14B8A6" },
+          { x: 800, y: 450, color: "#FACC15" },
+          { x: 470, y: 200, color: "#FB7185" },
+          { x: 1130, y: 215, color: "#8B5CF6" }
+        ];
+        const rippleLayer = svgEl("g");
+        const ripples = [];
+        rippleCenters.forEach((rc, idx) => {
+          for (let k = 0; k < 2; k++) {
+            const c = svgEl("circle", {
+              cx: rc.x, cy: rc.y, r: 20,
+              fill: "none", stroke: rc.color, "stroke-width": "2",
+              "stroke-dasharray": k === 1 ? "6 6" : ""
+            });
+            rippleLayer.appendChild(c);
+            ripples.push({ el: c, baseX: rc.x, baseY: rc.y, offset: idx * 0.22 + k * 0.5 });
+          }
+        });
+        festSvg.appendChild(rippleLayer);
+
+        // Layer 3: Animated Spirals
+        const spiralLayer = svgEl("g");
+        const spiralL = svgEl("path", {
+          fill: "none", stroke: "url(#fest-grad-spiral-l)", "stroke-width": "3.2", "stroke-linecap": "round", opacity: "0.78"
+        });
+        const spiralR = svgEl("path", {
+          fill: "none", stroke: "url(#fest-grad-spiral-r)", "stroke-width": "3.2", "stroke-linecap": "round", opacity: "0.78"
+        });
+        spiralLayer.appendChild(spiralL);
+        spiralLayer.appendChild(spiralR);
+        festSvg.appendChild(spiralLayer);
+
+        // Layer 4: Geometric Transformations (Rotating Nested Polygons)
+        const geoLayer = svgEl("g");
+        const geoSpecs = [
+          { cx: 230, cy: 440, r: 78, sides: 6, color: "#8B5CF6", speed: 0.45 },
+          { cx: 230, cy: 440, r: 52, sides: 4, color: "#FACC15", speed: -0.75 },
+          { cx: 230, cy: 440, r: 30, sides: 3, color: "#FB7185", speed: 1.05 },
+          { cx: 1370, cy: 430, r: 78, sides: 5, color: "#14B8A6", speed: -0.5 },
+          { cx: 1370, cy: 430, r: 50, sides: 4, color: "#F97316", speed: 0.8 },
+          { cx: 1370, cy: 430, r: 28, sides: 3, color: "#2563EB", speed: -1.1 }
+        ];
+        const geoEls = geoSpecs.map((gs) => {
+          const poly = svgEl("polygon", {
+            fill: "none", stroke: gs.color, "stroke-width": "2.4", "stroke-linejoin": "round", opacity: "0.72"
+          });
+          geoLayer.appendChild(poly);
+          return { el: poly, spec: gs };
+        });
+        festSvg.appendChild(geoLayer);
+
+        // Layer 5: Floating Mathematical Symbols, Shapes & Equations
+        const symLayer = svgEl("g");
+        const symEls = FEST_SYMBOLS.map((s) => {
+          const g = svgEl("g");
+          if (s.mono) {
+            const w = s.text.length * 9.8 + 20;
+            g.appendChild(svgEl("rect", {
+              x: -w / 2, y: -15, width: w, height: 30, rx: 15,
+              fill: "#FFFFFF", stroke: s.color, "stroke-width": "1.6", opacity: "0.92"
+            }));
+          }
+          g.appendChild(svgEl("text", {
+            x: 0, y: s.mono ? 5 : 10,
+            "text-anchor": "middle",
+            fill: s.color,
+            "font-family": s.mono ? "ui-monospace, monospace" : "Georgia, serif",
+            "font-size": String(s.size),
+            "font-weight": "700"
+          }, s.text));
+          symLayer.appendChild(g);
+          return { g, spec: s };
+        });
+
+        // Floating colorful geometric confetti shapes
+        const floatShapes = [
+          { kind: "tri", x: 520, y: 145, color: "#FACC15", size: 14, speed: 0.9, phase: 0.3 },
+          { kind: "hex", x: 1080, y: 155, color: "#14B8A6", size: 15, speed: 0.8, phase: 1.4 },
+          { kind: "sq",  x: 130, y: 310, color: "#FB7185", size: 13, speed: 1.1, phase: 2.1 },
+          { kind: "tri", x: 1460, y: 325, color: "#8B5CF6", size: 15, speed: 0.95, phase: 0.8 },
+          { kind: "hex", x: 155, y: 550, color: "#2563EB", size: 14, speed: 0.85, phase: 2.9 },
+          { kind: "sq",  x: 1440, y: 555, color: "#F97316", size: 14, speed: 1.0, phase: 1.7 }
+        ];
+        const shapeEls = floatShapes.map((fs) => {
+          const el = svgEl("polygon", {
+            fill: fs.color, opacity: "0.75"
+          });
+          symLayer.appendChild(el);
+          return { el, spec: fs };
+        });
+        festSvg.appendChild(symLayer);
+
+        // Layer 6: Playful Pattern-Finding Puzzle Track (bottom museum exhibit)
+        const puzzleLayer = svgEl("g");
+        const altArcEls = PUZZLE_ALT_EDGES.map(([i, j], idx) => {
+          const a = PUZZLE_STATIONS[i];
+          const b = PUZZLE_STATIONS[j];
+          const mx = (a.x + b.x) / 2;
+          const my = Math.min(a.y, b.y) - (idx % 2 === 0 ? 55 : 38);
+          const p = svgEl("path", {
+            d: `M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`,
+            fill: "none",
+            stroke: FEST_COLORS[(idx + 1) % FEST_COLORS.length],
+            "stroke-width": "2.4",
+            "stroke-dasharray": "6 6",
+            opacity: "0.45"
+          });
+          puzzleLayer.appendChild(p);
+          return p;
+        });
+
+        const winSegEls = [];
+        for (let i = 0; i < PUZZLE_WIN_PATH.length - 1; i++) {
+          const a = PUZZLE_STATIONS[PUZZLE_WIN_PATH[i]];
+          const b = PUZZLE_STATIONS[PUZZLE_WIN_PATH[i + 1]];
+          const mx = (a.x + b.x) / 2;
+          const my = (a.y + b.y) / 2 - 22;
+          const approxLen = Math.hypot(b.x - a.x, b.y - a.y) * 1.1;
+          const p = svgEl("path", {
+            d: `M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`,
+            fill: "none",
+            stroke: "url(#fest-grad-win-path)",
+            "stroke-width": "5",
+            "stroke-linecap": "round",
+            "stroke-dasharray": approxLen,
+            "stroke-dashoffset": approxLen
+          });
+          puzzleLayer.appendChild(p);
+          winSegEls.push({ el: p, len: approxLen, targetIdx: PUZZLE_WIN_PATH[i + 1] });
+        }
+
+        const puzzleNodeEls = PUZZLE_STATIONS.map((st, idx) => {
+          const g = svgEl("g", { transform: `translate(${st.x}, ${st.y})` });
+          const halo = svgEl("circle", {
+            cx: 0, cy: 0, r: 28, fill: st.color, opacity: "0.14"
+          });
+          const body = svgEl("circle", {
+            cx: 0, cy: 0, r: 19, fill: "#FFFFFF", stroke: st.color, "stroke-width": "3"
+          });
+          const txt = svgEl("text", {
+            x: 0, y: 4.5, "text-anchor": "middle",
+            fill: "#0F172A", "font-family": "ui-monospace, monospace", "font-size": idx === 0 || idx === 6 ? "10" : "13", "font-weight": "800"
+          }, st.label);
+          g.appendChild(halo);
+          g.appendChild(body);
+          g.appendChild(txt);
+          puzzleLayer.appendChild(g);
+          return { g, halo, body, st };
+        });
+
+        const explorerSpark = svgEl("circle", {
+          cx: PUZZLE_STATIONS[0].x, cy: PUZZLE_STATIONS[0].y, r: 8,
+          fill: "#FACC15", stroke: "#2563EB", "stroke-width": "2.5", opacity: "0"
+        });
+        puzzleLayer.appendChild(explorerSpark);
+        festSvg.appendChild(puzzleLayer);
+
+        // Interactive cursor ripple
+        const pointerRipple = svgEl("circle", {
+          cx: 800, cy: 450, r: 18, fill: "none", stroke: "#8B5CF6", "stroke-width": "2", opacity: "0"
+        });
+        festSvg.appendChild(pointerRipple);
+
+        festState.els = {
+          wave1, wave2, wave3, ripples, spiralL, spiralR, geoEls,
+          symEls, shapeEls, altArcEls, winSegEls, puzzleNodeEls, explorerSpark, pointerRipple
         };
       }
 
-      function buildAtlasSvg() {
-        atlasSvg.innerHTML = "";
-        const nodeById = new Map(ATLAS_NODES.map((n) => [n.id, n]));
+      function renderFestivalFrame(elapsedMs) {
+        const safeMs = Math.max(0, elapsedMs);
+        const sec = safeMs / 1000;
+        const progress = clamp01(safeMs / FEST_DURATION_MS);
+        const e = festState.els;
 
-        // 1. Graticule & Topographic Contours
-        const bgLayer = svgEl("g", { "aria-hidden": "true" });
+        festState.mx += (festState.targetMx - festState.mx) * 0.1;
+        festState.my += (festState.targetMy - festState.my) * 0.1;
 
-        // Fine coordinate graticule lines
-        for (let x = 120; x <= 840; x += 180) {
-          bgLayer.appendChild(svgEl("line", {
-            x1: x, y1: 16, x2: x, y2: 424,
-            stroke: "rgba(130, 150, 135, 0.22)", "stroke-width": 0.8, "stroke-dasharray": "3 4"
-          }));
-        }
-        for (let y = 85; y <= 365; y += 140) {
-          bgLayer.appendChild(svgEl("line", {
-            x1: 24, y1: y, x2: 936, y2: y,
-            stroke: "rgba(130, 150, 135, 0.22)", "stroke-width": 0.8, "stroke-dasharray": "3 4"
-          }));
-        }
+        // 1. Harmonic waves
+        e.wave1.setAttribute("d", buildWavePath(185 + festState.my * 16, 42, 2.5, sec * 1.1));
+        e.wave2.setAttribute("d", buildWavePath(470 - festState.my * 18, 56, 2.0, -sec * 0.9 + 1.2));
+        e.wave3.setAttribute("d", buildWavePath(665 + festState.my * 14, 34, 3.2, sec * 1.3 + 2.4));
 
-        // Organic closed topographic elevation contours
-        const contours = [
-          "M 165,175 C 215,90 360,72 440,120 C 525,170 505,280 415,320 C 315,365 180,320 155,245 C 145,215 150,198 165,175 Z",
-          "M 205,180 C 245,115 355,102 420,142 C 482,180 468,262 398,292 C 322,324 218,288 198,232 C 190,210 194,195 205,180 Z",
-          "M 250,192 C 280,148 355,142 395,168 C 435,195 424,244 378,264 C 328,284 260,260 246,224 C 241,210 243,202 250,192 Z",
-          "M 510,125 C 585,78 725,95 795,155 C 860,210 855,305 765,345 C 670,388 535,345 495,260 C 470,205 478,145 510,125 Z",
-          "M 555,152 C 615,116 715,128 765,175 C 810,218 804,284 736,314 C 668,344 574,312 544,248 C 528,212 532,168 555,152 Z",
-          "M 605,182 C 645,158 708,168 738,198 C 765,225 760,266 715,284 C 672,300 616,280 598,240 C 589,218 591,192 605,182 Z",
-          "M 55,110 C 110,60 190,55 245,88",
-          "M 695,385 C 770,370 865,340 915,280"
-        ];
-        contours.forEach((d, idx) => {
-          bgLayer.appendChild(svgEl("path", {
-            d,
-            fill: "none",
-            stroke: idx % 2 === 0 ? "rgba(130, 150, 135, 0.34)" : "rgba(180, 147, 86, 0.24)",
-            "stroke-width": idx < 6 ? 1 : 0.9
-          }));
-        });
-
-        // Subtle elevation & coordinate annotations
-        const mapNotes = [
-          { x: 256, y: 152, txt: "180m" },
-          { x: 642, y: 162, txt: "240m" },
-          { x: 48,  y: 26,  txt: "28\u00B040'N" },
-          { x: 48,  y: 416, txt: "28\u00B032'N" },
-          { x: 878, y: 26,  txt: "77\u00B025'E" }
-        ];
-        for (const n of mapNotes) {
-          bgLayer.appendChild(svgEl("text", {
-            x: n.x, y: n.y, fill: "#829687",
-            "font-family": "ui-monospace, monospace", "font-size": "9.5", "letter-spacing": "0.06em"
-          }, n.txt));
+        // 2. Expanding circles
+        for (const rp of e.ripples) {
+          const cycle = (sec * 0.36 + rp.offset) % 1;
+          const r = 18 + cycle * 125;
+          rp.el.setAttribute("cx", (rp.baseX + festState.mx * 18).toFixed(1));
+          rp.el.setAttribute("cy", (rp.baseY + festState.my * 14).toFixed(1));
+          rp.el.setAttribute("r", r.toFixed(1));
+          rp.el.setAttribute("opacity", ((1 - cycle) * 0.55).toFixed(3));
         }
 
-        // Cartographic Compass Rose (bottom-left)
-        const compass = svgEl("g", { transform: "translate(68, 368)" });
-        compass.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 22, fill: "rgba(244,240,230,0.7)", stroke: "#829687", "stroke-width": 1 }));
-        compass.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 17, fill: "none", stroke: "#B49356", "stroke-width": 0.7, "stroke-dasharray": "2 2" }));
-        compass.appendChild(svgEl("polygon", { points: "0,-19 4,-4 0,-7 -4,-4", fill: "#173D32" }));
-        compass.appendChild(svgEl("polygon", { points: "0,19 4,4 0,7 -4,4", fill: "#829687" }));
-        compass.appendChild(svgEl("polygon", { points: "19,0 4,4 7,0 4,-4", fill: "#B49356" }));
-        compass.appendChild(svgEl("polygon", { points: "-19,0 -4,4 -7,0 -4,-4", fill: "#829687" }));
-        compass.appendChild(svgEl("text", {
-          x: 0, y: -25, "text-anchor": "middle", fill: "#173D32",
-          "font-family": "Georgia, serif", "font-size": "10", "font-weight": "700"
-        }, "N"));
-        bgLayer.appendChild(compass);
+        // 3. Unfurling spirals
+        const spProg = smoothstep(0.15, 4.2, sec);
+        e.spiralL.setAttribute("d", buildSpiralPath(230 + festState.mx * 24, 440 + festState.my * 20, 128, 3.2, sec * 0.55, spProg));
+        e.spiralR.setAttribute("d", buildSpiralPath(1370 + festState.mx * 24, 430 + festState.my * 20, 128, 3.2, -sec * 0.55 + Math.PI, spProg));
 
-        // Scale bar (bottom-right)
-        const scale = svgEl("g", { transform: "translate(765, 392)" });
-        scale.appendChild(svgEl("line", { x1: 0, y1: 0, x2: 140, y2: 0, stroke: "#173D32", "stroke-width": 1.3 }));
-        [0, 46, 93, 140].forEach((tx, i) => {
-          scale.appendChild(svgEl("line", { x1: tx, y1: -4, x2: tx, y2: 4, stroke: "#173D32", "stroke-width": 1.2 }));
-          scale.appendChild(svgEl("text", {
-            x: tx, y: 14, "text-anchor": "middle", fill: "#282C29",
-            "font-family": "ui-monospace, monospace", "font-size": "9"
-          }, String(i * 5)));
-        });
-        scale.appendChild(svgEl("text", {
-          x: 70, y: -8, "text-anchor": "middle", fill: "#829687",
-          "font-family": "ui-monospace, monospace", "font-size": "8.5", "letter-spacing": "0.08em"
-        }, "SURVEY SCALE (UNITS)"));
-        bgLayer.appendChild(scale);
-
-        atlasSvg.appendChild(bgLayer);
-
-        // 2. Final Enclosing Boundary Outline (Stage 5)
-        const hullLayer = svgEl("g");
-        const hullD = "M 76,235 L 198,82 L 408,92 L 605,134 L 884,185 L 868,236 L 752,292 L 615,356 L 452,402 L 235,352 Z";
-        const hullLen = 2200;
-        const hullOuter = svgEl("path", {
-          id: "atlas-hull-outer",
-          class: "atlas-hull-path",
-          d: hullD,
-          fill: "rgba(23, 61, 50, 0.025)",
-          stroke: "#173D32",
-          "stroke-width": 1.3,
-          "stroke-dasharray": hullLen,
-          "stroke-dashoffset": hullLen,
-          opacity: 0
-        });
-        const hullInner = svgEl("path", {
-          id: "atlas-hull-inner",
-          class: "atlas-hull-path",
-          d: hullD,
-          fill: "none",
-          stroke: "#B49356",
-          "stroke-width": 0.9,
-          "stroke-dasharray": "6 5",
-          opacity: 0
-        });
-        hullLayer.appendChild(hullOuter);
-        hullLayer.appendChild(hullInner);
-        atlasSvg.appendChild(hullLayer);
-
-        // 3. Network Connections (Stage 2)
-        const edgeLayer = svgEl("g");
-        const weightLayer = svgEl("g");
-        const edgeEls = [];
-
-        for (const e of ATLAS_EDGES) {
-          const nu = nodeById.get(e.u);
-          const nv = nodeById.get(e.v);
-          const geom = atlasEdgeGeometry(nu, nv, e.bend);
-          const path = svgEl("path", {
-            class: "atlas-edge-path",
-            d: geom.d,
-            fill: "none",
-            stroke: "#829687",
-            "stroke-width": 1.65,
-            "stroke-linecap": "round",
-            "stroke-dasharray": geom.approxLen,
-            "stroke-dashoffset": geom.approxLen,
-            opacity: 0.85
-          });
-          edgeLayer.appendChild(path);
-
-          const wg = svgEl("g", { opacity: 0, style: "transition: opacity 0.4s ease;" });
-          wg.appendChild(svgEl("circle", {
-            cx: geom.lx, cy: geom.ly, r: 9.5,
-            fill: "#F4F0E6", stroke: "rgba(130, 150, 135, 0.55)", "stroke-width": 0.9
-          }));
-          wg.appendChild(svgEl("text", {
-            x: geom.lx, y: geom.ly + 3.5, "text-anchor": "middle",
-            fill: "#282C29", "font-family": "ui-monospace, monospace", "font-size": "10", "font-weight": "600"
-          }, String(e.w)));
-          weightLayer.appendChild(wg);
-          edgeEls.push({ path, wg, len: geom.approxLen });
+        // 4. Geometric transformations (rotating & scaling polygons)
+        for (const g of e.geoEls) {
+          const s = g.spec;
+          const scalePulse = 0.88 + 0.16 * Math.sin(sec * 1.4 + s.r);
+          const pts = regularPolygonPoints(
+            s.cx + festState.mx * 22,
+            s.cy + festState.my * 18,
+            s.r * scalePulse,
+            s.sides,
+            sec * s.speed
+          );
+          g.el.setAttribute("points", pts);
         }
-        atlasSvg.appendChild(edgeLayer);
-        atlasSvg.appendChild(weightLayer);
 
-        // 4. Optimal Route Segments (Stage 3)
-        const optLayer = svgEl("g");
-        const optSegEls = [];
-        for (let i = 0; i < ATLAS_OPT_ROUTE.length - 1; i++) {
-          const uId = ATLAS_OPT_ROUTE[i];
-          const vId = ATLAS_OPT_ROUTE[i + 1];
-          const match = ATLAS_EDGES.find((e) => (e.u === uId && e.v === vId) || (e.u === vId && e.v === uId));
-          const nu = nodeById.get(uId);
-          const nv = nodeById.get(vId);
-          const bend = match ? (match.u === uId ? match.bend : -match.bend) : 0;
-          const geom = atlasEdgeGeometry(nu, nv, bend);
-
-          const goldGlow = svgEl("path", {
-            class: "atlas-opt-path",
-            d: geom.d,
-            fill: "none",
-            stroke: "rgba(180, 147, 86, 0.4)",
-            "stroke-width": 6,
-            "stroke-linecap": "round",
-            "stroke-dasharray": geom.approxLen,
-            "stroke-dashoffset": geom.approxLen
-          });
-          const mainRoute = svgEl("path", {
-            class: "atlas-opt-path",
-            d: geom.d,
-            fill: "none",
-            stroke: "#173D32",
-            "stroke-width": 2.8,
-            "stroke-linecap": "round",
-            "stroke-dasharray": geom.approxLen,
-            "stroke-dashoffset": geom.approxLen
-          });
-          optLayer.appendChild(goldGlow);
-          optLayer.appendChild(mainRoute);
-          optSegEls.push({ goldGlow, mainRoute, targetId: vId, nu, nv });
+        // 5. Floating symbols, equations & shapes
+        for (const item of e.symEls) {
+          const s = item.spec;
+          const dx = Math.cos(sec * s.speed * 0.7 + s.phase) * 14 + festState.mx * 26;
+          const dy = Math.sin(sec * s.speed + s.phase) * 16 + festState.my * 20;
+          item.g.setAttribute("transform", `translate(${(s.x + dx).toFixed(1)}, ${(s.y + dy).toFixed(1)})`);
         }
-        atlasSvg.appendChild(optLayer);
-
-        // Travelling antique-gold route marker
-        const traveller = svgEl("circle", {
-          cx: ATLAS_NODES[0].x,
-          cy: ATLAS_NODES[0].y,
-          r: 6,
-          fill: "#B49356",
-          stroke: "#173D32",
-          "stroke-width": 1.8,
-          opacity: 0,
-          style: "transition: cx 0.45s cubic-bezier(0.22,1,0.36,1), cy 0.45s cubic-bezier(0.22,1,0.36,1), opacity 0.25s ease;"
-        });
-        atlasSvg.appendChild(traveller);
-
-        // 5. Survey Nodes (Stage 1 & Stage 4 illumination)
-        const nodeLayer = svgEl("g");
-        const nodeEls = new Map();
-        for (const n of ATLAS_NODES) {
-          const g = svgEl("g", {
-            class: "atlas-node-group",
-            "data-atlas-node": n.id,
-            opacity: 0,
-            transform: `translate(${n.x}, ${n.y}) scale(0.75)`
-          });
-
-          const halo = svgEl("circle", {
-            cx: 0, cy: 0, r: 19,
-            fill: "rgba(180, 147, 86, 0.14)",
-            stroke: "#B49356",
-            "stroke-width": 1.4,
-            opacity: 0,
-            style: "transition: opacity 0.35s ease;"
-          });
-          const ring = svgEl("circle", {
-            cx: 0, cy: 0, r: 13.5,
-            fill: "#F4F0E6",
-            stroke: "#173D32",
-            "stroke-width": 1.8,
-            style: "transition: fill 0.35s ease, stroke 0.35s ease;"
-          });
-          const label = svgEl("text", {
-            x: 0, y: 4.5, "text-anchor": "middle",
-            fill: "#173D32",
-            "font-family": "Georgia, serif", "font-size": "12", "font-weight": "700"
-          }, n.id);
-          const sub = svgEl("text", {
-            x: 0, y: 27, "text-anchor": "middle",
-            fill: "#282C29",
-            "font-family": "system-ui, sans-serif", "font-size": "10", "font-weight": "600"
-          }, n.name);
-
-          // Small distance milestone badge (hidden until route illuminates station)
-          const milestone = svgEl("g", { opacity: 0, style: "transition: opacity 0.35s ease;" });
-          milestone.appendChild(svgEl("rect", {
-            x: 11, y: -21, width: 22, height: 14, rx: 3,
-            fill: "#173D32", stroke: "#B49356", "stroke-width": 0.9
-          }));
-          milestone.appendChild(svgEl("text", {
-            x: 22, y: -11, "text-anchor": "middle",
-            fill: "#F4F0E6", "font-family": "ui-monospace, monospace", "font-size": "9", "font-weight": "700"
-          }, String(n.dist)));
-
-          g.appendChild(halo);
-          g.appendChild(ring);
-          g.appendChild(label);
-          g.appendChild(sub);
-          g.appendChild(milestone);
-
-          const inspectNode = () => {
-            atlasTelemetry.textContent = `Station ${n.id} (${n.name}) \u00B7 ${n.coord} \u00B7 d(A, ${n.id}) = ${n.dist}`;
-          };
-          g.addEventListener("mouseenter", inspectNode);
-          g.addEventListener("click", () => {
-            inspectNode();
-            if (!atlasState.held) toggleAtlasHold(true);
-          });
-
-          nodeLayer.appendChild(g);
-          nodeEls.set(n.id, { g, halo, ring, label, milestone, data: n });
+        for (const sh of e.shapeEls) {
+          const s = sh.spec;
+          const sides = s.kind === "tri" ? 3 : s.kind === "sq" ? 4 : 6;
+          const dy = Math.sin(sec * s.speed + s.phase) * 18 + festState.my * 18;
+          const dx = Math.cos(sec * 0.6 + s.phase) * 12 + festState.mx * 20;
+          sh.el.setAttribute("points", regularPolygonPoints(s.x + dx, s.y + dy, s.size, sides, sec * s.speed));
         }
-        atlasSvg.appendChild(nodeLayer);
 
-        return { nodeEls, edgeEls, optSegEls, hullOuter, hullInner, traveller };
-      }
+        // 6. Playful Pattern-Finding Puzzle (0-6s explores branches, 6-9.5s locks optimal path)
+        if (sec < 6.0) {
+          const probe = (sec / 1.5) % PUZZLE_ALT_EDGES.length;
+          e.altArcEls.forEach((arc, i) => {
+            const active = Math.floor(probe) === i;
+            arc.setAttribute("opacity", active ? "0.95" : "0.35");
+            arc.setAttribute("stroke-width", active ? "3.8" : "2.2");
+          });
+          e.explorerSpark.setAttribute("opacity", "1");
+          const stIdx = Math.floor((sec * 1.4) % PUZZLE_STATIONS.length);
+          const st = PUZZLE_STATIONS[stIdx];
+          e.explorerSpark.setAttribute("cx", st.x);
+          e.explorerSpark.setAttribute("cy", st.y);
+        } else {
+          e.altArcEls.forEach((arc) => {
+            arc.setAttribute("opacity", "0.24");
+            arc.setAttribute("stroke-width", "2");
+          });
+          const winT = smoothstep(6.0, 9.2, sec);
+          const segCount = e.winSegEls.length;
+          const scaled = winT * segCount;
+          e.winSegEls.forEach((seg, idx) => {
+            const local = clamp01(scaled - idx);
+            seg.el.setAttribute("stroke-dashoffset", ((1 - local) * seg.len).toFixed(1));
+          });
 
-      function toggleAtlasHold(forceHold = null) {
-        atlasState.held = forceHold !== null ? forceHold : !atlasState.held;
-        atlasHoldBtn.textContent = atlasState.held ? "Resume Auto-Enter" : "Inspect Map";
-        if (atlasState.held) {
-          clearAtlasTimers();
+          const activeNodePos = Math.min(PUZZLE_WIN_PATH.length - 1, Math.floor(scaled + 0.15));
+          const sparkNode = PUZZLE_STATIONS[PUZZLE_WIN_PATH[activeNodePos]];
+          e.explorerSpark.setAttribute("opacity", "1");
+          e.explorerSpark.setAttribute("cx", sparkNode.x);
+          e.explorerSpark.setAttribute("cy", sparkNode.y);
+
+          e.puzzleNodeEls.forEach((pn, idx) => {
+            const onPath = PUZZLE_WIN_PATH.indexOf(idx);
+            const lit = onPath !== -1 && scaled >= onPath - 0.1;
+            pn.halo.setAttribute("opacity", lit ? "0.32" : "0.12");
+            pn.halo.setAttribute("r", lit ? (30 + Math.sin(sec * 4) * 3).toFixed(1) : "26");
+          });
+        }
+
+        // Interactive cursor ripple fade
+        e.pointerRipple.setAttribute("cx", ((festState.mx * 0.5 + 0.5) * 1600).toFixed(1));
+        e.pointerRipple.setAttribute("cy", ((festState.my * 0.5 + 0.5) * 900).toFixed(1));
+
+        // 7. Wordmark, Cheerful Message & 10-Second Progress Bar
+        festProgressFill.style.width = `${(progress * 100).toFixed(2)}%`;
+        festTimerLabel.textContent = `${Math.min(10.0, sec).toFixed(1)}s / 10.0s`;
+
+        if (sec < 2.2) festStageLabel.textContent = "Discovering geometric patterns\u2026";
+        else if (sec < 5.5) festStageLabel.textContent = "Exploring curves, spirals & combinations\u2026";
+        else if (sec < 8.5) festStageLabel.textContent = "Algorithms finding the optimal path\u2026";
+        else festStageLabel.textContent = "Welcome to the ROUTEX Laboratory!";
+
+        if (!festState.lettersShown && sec >= 0.45) {
+          festState.lettersShown = true;
+          festLetters.forEach((el, i) => {
+            setTimeout(() => {
+              if (festState.active) el.classList.add("is-in");
+            }, i * 150);
+          });
+        }
+
+        if (!festState.messageShown && sec >= 1.8) {
+          festState.messageShown = true;
+          festMessage.classList.add("is-visible");
+        }
+
+        if (!festState.enterShown && sec >= 5.5) {
+          festState.enterShown = true;
+          festEnterBtn.classList.add("is-visible");
+        }
+
+        if (festState.autoClose && elapsedMs >= FEST_DURATION_MS) {
+          dismissFestivalIntro();
         }
       }
 
-      function dismissAtlasIntro() {
-        if (atlasOverlay.hidden) return;
-        clearAtlasTimers();
-        atlasState.runId++;
-        atlasOverlay.classList.add("is-closing");
+      function dismissFestivalIntro() {
+        if (!festState.active && festOverlay.hidden) return;
+        festState.active = false;
+        if (festState.rafId !== null) {
+          cancelAnimationFrame(festState.rafId);
+          festState.rafId = null;
+        }
+        festOverlay.classList.add("is-closing");
         setTimeout(() => {
-          atlasOverlay.hidden = true;
-          atlasOverlay.classList.remove("is-closing");
-          if (atlasState.pendingFirstToast) {
-            atlasState.pendingFirstToast = false;
+          festOverlay.hidden = true;
+          festOverlay.classList.remove("is-closing");
+          if (festState.pendingFirstToast) {
+            festState.pendingFirstToast = false;
             if (!tourState.active) {
               showToast("New to ROUTEX? Click \"\u25B6 Auto Tour\" in the top bar for a 13-step live walkthrough.", "info");
             }
@@ -6437,152 +6564,93 @@
         }, 650);
       }
 
-      function playAtlasAnimation(autoDismissAfter = true) {
-        clearAtlasTimers();
-        const myRun = ++atlasState.runId;
-        atlasOverlay.hidden = false;
-        atlasOverlay.classList.remove("is-closing");
-        atlasProgressFill.style.width = "0%";
-        atlasCaption.textContent = "I. Plotting cartographic survey vertices\u2026";
-        atlasTelemetry.textContent = "Click any station to inspect";
+      function startFestivalIntro(autoClose = true) {
+        if (festState.rafId !== null) {
+          cancelAnimationFrame(festState.rafId);
+          festState.rafId = null;
+        }
+        festState.active = true;
+        festState.autoClose = autoClose;
+        festState.lettersShown = false;
+        festState.messageShown = false;
+        festState.enterShown = false;
+        festState.mx = 0;
+        festState.my = 0;
 
-        const refs = buildAtlasSvg();
+        festLetters.forEach((el) => el.classList.remove("is-in"));
+        festMessage.classList.remove("is-visible");
+        festEnterBtn.classList.remove("is-visible");
+        festProgressFill.style.width = "0%";
+        festOverlay.classList.remove("is-closing");
+        festOverlay.hidden = false;
+
+        initFestivalSvg();
+
         const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-
-        const schedule = (ms, fn) => {
-          const tid = setTimeout(() => {
-            if (atlasState.runId === myRun) fn();
-          }, ms);
-          atlasState.timers.push(tid);
-        };
-
-        const illuminateStation = (id) => {
-          const item = refs.nodeEls.get(id);
-          if (!item) return;
-          item.halo.setAttribute("opacity", "1");
-          item.ring.setAttribute("stroke", "#B49356");
-          item.ring.setAttribute("fill", "#FCF8EE");
-          item.milestone.setAttribute("opacity", "1");
-        };
-
         if (reduceMotion) {
-          for (const [, item] of refs.nodeEls) {
-            item.g.setAttribute("opacity", "1");
-            item.g.setAttribute("transform", `translate(${item.data.x}, ${item.data.y}) scale(1)`);
-          }
-          for (const e of refs.edgeEls) {
-            e.path.setAttribute("stroke-dashoffset", "0");
-            e.wg.setAttribute("opacity", "1");
-          }
-          for (const seg of refs.optSegEls) {
-            seg.goldGlow.setAttribute("stroke-dashoffset", "0");
-            seg.mainRoute.setAttribute("stroke-dashoffset", "0");
-          }
-          for (const id of ATLAS_OPT_ROUTE) illuminateStation(id);
-          refs.hullOuter.setAttribute("opacity", "1");
-          refs.hullOuter.setAttribute("stroke-dashoffset", "0");
-          refs.hullInner.setAttribute("opacity", "0.85");
-          atlasProgressFill.style.width = "100%";
-          atlasCaption.textContent = "Atlas Calibrated \u00B7 Optimal Route A \u2192 J Resolved (Cost 15)";
+          festState.autoClose = false;
+          festLetters.forEach((el) => el.classList.add("is-in"));
+          festMessage.classList.add("is-visible");
+          festEnterBtn.classList.add("is-visible");
+          renderFestivalFrame(FEST_DURATION_MS - 100);
+          festProgressFill.style.width = "100%";
+          festTimerLabel.textContent = "10.0s / 10.0s";
           return;
         }
 
-        // Stage 1: Nodes appear gradually
-        ATLAS_NODES.forEach((n, idx) => {
-          schedule(60 + idx * 75, () => {
-            const item = refs.nodeEls.get(n.id);
-            item.g.setAttribute("opacity", "1");
-            item.g.setAttribute("transform", `translate(${n.x}, ${n.y}) scale(1)`);
-            atlasProgressFill.style.width = `${Math.round(((idx + 1) / ATLAS_NODES.length) * 24)}%`;
-          });
-        });
-
-        // Stage 2: Connections draw themselves across the map
-        schedule(900, () => {
-          atlasCaption.textContent = "II. Surveying weighted connections across terrain\u2026";
-          refs.edgeEls.forEach((e, idx) => {
-            schedule(idx * 55, () => {
-              e.path.setAttribute("stroke-dashoffset", "0");
-              e.wg.setAttribute("opacity", "1");
-            });
-          });
-          atlasProgressFill.style.width = "52%";
-        });
-
-        // Stage 3 & 4: Optimal route travels & illuminates milestones
-        schedule(2050, () => {
-          atlasCaption.textContent = "III. Tracing minimum-cost route A \u2192 C \u2192 E \u2192 G \u2192 I \u2192 J\u2026";
-          refs.traveller.setAttribute("opacity", "1");
-          illuminateStation("A");
-          atlasProgressFill.style.width = "60%";
-
-          refs.optSegEls.forEach((seg, idx) => {
-            schedule(idx * 340, () => {
-              seg.goldGlow.setAttribute("stroke-dashoffset", "0");
-              seg.mainRoute.setAttribute("stroke-dashoffset", "0");
-              refs.traveller.setAttribute("cx", seg.nv.x);
-              refs.traveller.setAttribute("cy", seg.nv.y);
-              illuminateStation(seg.targetId);
-              atlasProgressFill.style.width = `${60 + Math.round(((idx + 1) / refs.optSegEls.length) * 26)}%`;
-            });
-          });
-        });
-
-        // Stage 5: Final enclosing outline around the completed network
-        schedule(3900, () => {
-          atlasCaption.textContent = "IV. Enclosing calibrated network & preparing laboratory\u2026";
-          refs.hullOuter.setAttribute("opacity", "1");
-          refs.hullOuter.setAttribute("stroke-dashoffset", "0");
-          refs.hullInner.setAttribute("opacity", "0.85");
-          atlasProgressFill.style.width = "100%";
-        });
-
-        schedule(4650, () => {
-          atlasCaption.textContent = "Atlas Calibrated \u00B7 Optimal Route A \u2192 J Resolved (Cost 15)";
-          if (autoDismissAfter && !atlasState.held) {
-            schedule(1800, () => {
-              if (!atlasState.held) dismissAtlasIntro();
-            });
+        festState.startTime = performance.now();
+        const loop = (now) => {
+          if (!festState.active) return;
+          const elapsed = Math.max(0, now - festState.startTime);
+          renderFestivalFrame(elapsed);
+          if (festState.active) {
+            festState.rafId = requestAnimationFrame(loop);
           }
-        });
+        };
+        festState.rafId = requestAnimationFrame(loop);
       }
 
-      document.getElementById("atlas-btn-enter").addEventListener("click", dismissAtlasIntro);
-      document.getElementById("atlas-btn-replay").addEventListener("click", () => {
-        toggleAtlasHold(false);
-        playAtlasAnimation(false);
-      });
-      atlasHoldBtn.addEventListener("click", () => toggleAtlasHold());
-      document.getElementById("btn-replay-intro").addEventListener("click", () => {
-        if (tourState.active) exitTour();
-        toggleAtlasHold(true);
-        playAtlasAnimation(false);
-      });
-
-      window.addEventListener("keydown", (evt) => {
-        if (atlasOverlay.hidden) return;
-        if (evt.key === "Escape" || evt.key === "Enter") {
-          evt.preventDefault();
-          dismissAtlasIntro();
+      festOverlay.addEventListener("pointermove", (evt) => {
+        const w = window.innerWidth || 1;
+        const h = window.innerHeight || 1;
+        festState.targetMx = ((evt.clientX / w) - 0.5) * 2;
+        festState.targetMy = ((evt.clientY / h) - 0.5) * 2;
+        if (festState.els?.pointerRipple) {
+          festState.els.pointerRipple.setAttribute("opacity", "0.45");
         }
       });
 
-      // Entry points: ?tour=1 bypasses intro into Auto Tour; otherwise launch Cartographic Atlas Intro
+      festEnterBtn.addEventListener("click", dismissFestivalIntro);
+      festSkipBtn.addEventListener("click", dismissFestivalIntro);
+      document.getElementById("btn-replay-intro").addEventListener("click", () => {
+        if (tourState.active) exitTour();
+        startFestivalIntro(true);
+      });
+
+      window.addEventListener("keydown", (evt) => {
+        if (festOverlay.hidden) return;
+        if (evt.key === "Escape" || (evt.key === "Enter" && festState.enterShown)) {
+          evt.preventDefault();
+          dismissFestivalIntro();
+        }
+      });
+
+      // Entry points: ?tour=1 bypasses intro into Auto Tour; otherwise launch 10s Mathematical Festival Intro
       (function initEntryExperience() {
         const params = new URLSearchParams(window.location.search);
         try {
           if (!localStorage.getItem(TOUR_SEEN_KEY)) {
             localStorage.setItem(TOUR_SEEN_KEY, "1");
-            atlasState.pendingFirstToast = true;
+            festState.pendingFirstToast = true;
           }
         } catch (_) {}
 
         if (params.get("tour") === "1") {
-          atlasOverlay.hidden = true;
+          festOverlay.hidden = true;
           setTimeout(startTour, 120);
           return;
         }
-        playAtlasAnimation(true);
+        startFestivalIntro(true);
       })();
     })();
   </script>
