@@ -832,6 +832,288 @@
       }
     }
 
+    /* =====================================================================
+       LIGHT LABORATORY DRAFTING THEME ([data-theme="light"])
+       ===================================================================== */
+    :root[data-theme="light"] {
+      --bg-base: #f5f2ea;
+      --bg-surface: #fbf9f4;
+      --bg-panel: #ffffff;
+      --bg-elevated: #ede9de;
+      --bg-input: #f8f6f0;
+      --border-subtle: rgba(15, 23, 42, 0.14);
+      --border-strong: rgba(2, 132, 199, 0.42);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --cyan: #0284c7;
+      --cyan-dim: rgba(2, 132, 199, 0.11);
+      --amber: #b45309;
+      --amber-dim: rgba(217, 119, 6, 0.13);
+      --green: #047857;
+      --green-dim: rgba(5, 150, 105, 0.12);
+      --red: #b91c1c;
+      --red-dim: rgba(220, 38, 38, 0.1);
+      --shadow-panel: 0 10px 26px rgba(15, 23, 42, 0.08);
+    }
+
+    :root[data-theme="light"] html,
+    :root[data-theme="light"] body {
+      background-image:
+        linear-gradient(to right, rgba(2, 132, 199, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(2, 132, 199, 0.055) 1px, transparent 1px),
+        linear-gradient(to right, rgba(2, 132, 199, 0.1) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(2, 132, 199, 0.1) 1px, transparent 1px);
+    }
+
+    :root[data-theme="light"] .app-header {
+      background: rgba(251, 249, 244, 0.94);
+    }
+
+    :root[data-theme="light"] .brand-title,
+    :root[data-theme="light"] h2,
+    :root[data-theme="light"] h3 {
+      color: #0f172a;
+    }
+
+    :root[data-theme="light"] .card {
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    :root[data-theme="light"] .hero-card {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.08), rgba(5, 150, 105, 0.06)), rgba(255, 255, 255, 0.95);
+    }
+
+    :root[data-theme="light"] .svg-stage {
+      background: radial-gradient(circle at 50% 30%, rgba(2, 132, 199, 0.04), transparent 70%), #f9f7f2;
+    }
+
+    :root[data-theme="light"] .svg-legend {
+      background: rgba(241, 237, 228, 0.92);
+    }
+
+    :root[data-theme="light"] th {
+      background: rgba(226, 232, 240, 0.72);
+    }
+
+    :root[data-theme="light"] .btn:hover:not(:disabled) {
+      background: #e2ddd0;
+    }
+
+    :root[data-theme="light"] .btn-primary {
+      color: #075985;
+      background: rgba(2, 132, 199, 0.12);
+    }
+
+    :root[data-theme="light"] .btn-amber {
+      color: #92400e;
+    }
+
+    :root[data-theme="light"] .btn-green {
+      color: #065f46;
+    }
+
+    :root[data-theme="light"] .btn-danger {
+      color: #991b1b;
+    }
+
+    :root[data-theme="light"] .badge-cyan { color: #0369a1; }
+    :root[data-theme="light"] .badge-amber { color: #92400e; }
+    :root[data-theme="light"] .badge-green { color: #065f46; }
+    :root[data-theme="light"] .badge-red { color: #991b1b; }
+    :root[data-theme="light"] .formula-box { color: #0369a1; }
+    :root[data-theme="light"] .toast {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+    :root[data-theme="light"] .tour-card {
+      background: rgba(255, 255, 255, 0.98);
+      color: #0f172a;
+    }
+    :root[data-theme="light"] #tour-title { color: #0f172a !important; }
+    :root[data-theme="light"] .rx-chart-text { fill: #334155 !important; }
+    :root[data-theme="light"] .pq-chip {
+      background: rgba(2, 132, 199, 0.1);
+      color: #075985;
+      border-color: rgba(2, 132, 199, 0.3);
+    }
+    :root[data-theme="light"] .rx-badge-bg { fill: #ffffff; }
+    :root[data-theme="light"] .rx-badge-text { fill: #0f172a; }
+    :root[data-theme="light"] .rx-node-circle { fill: #ffffff; stroke: #475569; }
+    :root[data-theme="light"] .rx-node-circle.rx-source { fill: #e0f2fe; stroke: #0284c7; }
+    :root[data-theme="light"] .rx-node-circle.rx-target { fill: #fef3c7; stroke: #d97706; }
+    :root[data-theme="light"] .rx-node-circle.rx-optimal { fill: #d1fae5; stroke: #059669; }
+    :root[data-theme="light"] .rx-node-label { fill: #0f172a; }
+
+    /* =====================================================================
+       PREMIUM DETAILS: GLOSSARY, ACHIEVEMENTS, PATH CALCULATOR & NEW LABS
+       ===================================================================== */
+    .glossary-term {
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 0 0.15rem;
+      margin: 0;
+      font: inherit;
+      font-weight: 600;
+      color: var(--cyan);
+      border-bottom: 1px dashed rgba(34, 211, 238, 0.55);
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .glossary-term:hover {
+      background: var(--cyan-dim);
+      border-radius: 4px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(6px);
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none !important;
+    }
+
+    .modal-panel {
+      width: min(760px, 100%);
+      max-height: min(86vh, 760px);
+      overflow-y: auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      padding: 1.25rem;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+    }
+
+    .glossary-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.85rem;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .glossary-card:hover,
+    .glossary-card.is-selected {
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+
+    .ach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .ach-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.8rem 0.9rem;
+      opacity: 0.6;
+      transition: all var(--transition);
+    }
+
+    .ach-card.unlocked {
+      opacity: 1;
+      border-color: var(--green);
+      background: linear-gradient(135deg, var(--green-dim), var(--bg-input));
+    }
+
+    .path-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+    }
+
+    .path-node-pill {
+      padding: 0.22rem 0.52rem;
+      border-radius: 999px;
+      background: var(--cyan-dim);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .path-edge-plus {
+      font-size: 0.76rem;
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .whatif-slider-list {
+      display: grid;
+      gap: 0.55rem;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 0.2rem;
+    }
+
+    .whatif-slider-row {
+      display: grid;
+      grid-template-columns: minmax(90px, auto) 1fr auto;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.5rem 0.65rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    .whatif-slider-row.changed {
+      border-color: var(--amber);
+      background: var(--amber-dim);
+    }
+
+    .obs-heatmap {
+      display: grid;
+      grid-template-columns: 110px repeat(4, minmax(0, 1fr));
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .obs-cell {
+      padding: 0.55rem 0.45rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      text-align: center;
+      background: var(--bg-input);
+    }
+
+    .beyond-domain-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .beyond-domain-accent-neural { border-top: 3px solid #818cf8; }
+    .beyond-domain-accent-grid { border-top: 3px solid #f59e0b; }
+    .beyond-domain-accent-chem { border-top: 3px solid #22d3ee; }
+    .beyond-domain-accent-eco { border-top: 3px solid #10b981; }
+
     /* Guided Auto Tour */
     .tour-spotlight-ring {
       position: fixed;
@@ -1325,6 +1607,9 @@
         <span class="status-pill ok" id="hdr-graph-pill"><span class="dot"></span><span id="hdr-graph-summary">|V|=7 |E|=11</span></span>
         <span class="status-pill" id="hdr-dir-pill"><span id="hdr-dir-label">Undirected</span></span>
         <span class="status-pill ok" id="hdr-weight-pill"><span class="dot"></span><span id="hdr-weight-label">w &ge; 0 (Dijkstra Safe)</span></span>
+        <button class="btn btn-sm" id="btn-glossary" title="Open interactive mathematical glossary">&#128214; Glossary</button>
+        <button class="btn btn-sm" id="btn-achievements" title="View earned research badges">&#127942; <span id="hdr-ach-count">0/7</span></button>
+        <button class="btn btn-sm" id="btn-theme-toggle" title="Switch Dark / Light Laboratory Theme">&#9788; Light Mode</button>
         <button class="btn btn-sm" id="btn-replay-intro" title="Replay Mathematical Festival Intro">Festival Intro</button>
         <button class="btn btn-sm btn-primary" id="btn-auto-tour" title="Start guided 13-step interactive tour">&#9654; Auto Tour</button>
       </div>
@@ -1334,11 +1619,13 @@
       <button class="nav-btn active" data-tab="overview"><span class="nav-num">01</span> Overview</button>
       <button class="nav-btn" data-tab="graph-lab"><span class="nav-num">02</span> Graph Lab</button>
       <button class="nav-btn" data-tab="visualizer"><span class="nav-num">03</span> Algorithm Visualizer</button>
-      <button class="nav-btn" data-tab="comparison"><span class="nav-num">04</span> Algorithm Comparison</button>
-      <button class="nav-btn" data-tab="performance"><span class="nav-num">05</span> Performance Analysis</button>
-      <button class="nav-btn" data-tab="theory"><span class="nav-num">06</span> Mathematical Theory</button>
-      <button class="nav-btn" data-tab="physical"><span class="nav-num">07</span> Physical Model</button>
-      <button class="nav-btn" data-tab="exhibition"><span class="nav-num">08</span> Exhibition Mode</button>
+      <button class="nav-btn" data-tab="comparison"><span class="nav-num">04</span> Algorithm Arena</button>
+      <button class="nav-btn" data-tab="performance"><span class="nav-num">05</span> Observatory</button>
+      <button class="nav-btn" data-tab="what-if"><span class="nav-num">06</span> What If? &amp; Research</button>
+      <button class="nav-btn" data-tab="beyond"><span class="nav-num">07</span> Beyond Navigation</button>
+      <button class="nav-btn" data-tab="theory"><span class="nav-num">08</span> Mathematical Theory</button>
+      <button class="nav-btn" data-tab="physical"><span class="nav-num">09</span> Physical Model</button>
+      <button class="nav-btn" data-tab="exhibition"><span class="nav-num">10</span> Exhibition Mode</button>
     </nav>
   </header>
 
@@ -1354,14 +1641,15 @@
           &ldquo;How can mathematical algorithms determine the optimal path through a complex weighted network, and how does their computational performance change as network size increases?&rdquo;
         </div>
         <p style="color:var(--text-secondary);max-width:85ch;margin:0 0 1rem;">
-          ROUTEX models transportation, routing, and communication systems as weighted graphs <code>G = (V, E)</code>.
-          Build or edit arbitrary networks, inspect Dijkstra&rsquo;s greedy edge-relaxation step by step, contrast weighted optimization against Breadth-First Search and A*, and measure empirical scaling across generated networks up to 400 vertices.
+          ROUTEX models transportation, routing, and biological/chemical systems as weighted graphs <code>G = (V, E)</code>.
+          Build networks with reproducible seeds, run sensitivity experiments in <strong>What If? Lab</strong>, race Dijkstra vs BFS vs A* in the <strong>Algorithm Arena</strong>, and explore neural, electrical, chemical, and ecological routing in <strong>Beyond Navigation</strong>.
         </p>
         <div class="row">
           <button class="btn btn-primary" data-goto="graph-lab">Open Graph Lab</button>
-          <button class="btn btn-amber" data-goto="visualizer">Run Step-by-Step Visualizer</button>
-          <button class="btn btn-green" data-goto="performance">Run Scaling Experiment</button>
-          <button class="btn" data-goto="exhibition">Exhibition Presentation</button>
+          <button class="btn btn-amber" data-goto="what-if">Open What If? Lab</button>
+          <button class="btn btn-green" data-goto="beyond">Explore Beyond Navigation</button>
+          <button class="btn" data-goto="visualizer">Step-by-Step Visualizer</button>
+          <button class="btn" data-goto="performance">Mathematical Observatory</button>
         </div>
       </div>
 
@@ -1390,11 +1678,11 @@
               <h2 class="card-title">Core Mathematical Concepts</h2>
             </div>
             <ul style="margin:0;padding-left:1.15rem;color:var(--text-secondary);display:grid;gap:0.45rem;font-size:0.9rem;">
-              <li><strong style="color:var(--text-primary)">Weighted Graph <code>G = (V, E)</code>:</strong> Vertices represent states/intersections; edges carry numerical costs <code>w(u, v)</code>.</li>
+              <li><strong style="color:var(--text-primary)">Weighted Graph <code>G = (V, E)</code>:</strong> <button type="button" class="glossary-term" data-glossary="vertex">Vertices</button> represent states/intersections; <button type="button" class="glossary-term" data-glossary="edge">edges</button> carry numerical <button type="button" class="glossary-term" data-glossary="weight">weights</button> <code>w(u, v)</code>.</li>
               <li><strong style="color:var(--text-primary)">Shortest-Path Objective:</strong> Minimize <code>&Sigma; w(e)</code> over all valid paths <code>P</code> from <code>s</code> to <code>t</code>.</li>
-              <li><strong style="color:var(--text-primary)">Edge Relaxation:</strong> <code>d(v) = min(d(v), d(u) + w(u, v))</code> updates tentative upper bounds.</li>
-              <li><strong style="color:var(--text-primary)">Binary Min-Heap:</strong> Extracts minimum tentative vertex in <code>O(log V)</code>, yielding <code>O((V + E) log V)</code> time.</li>
-              <li><strong style="color:var(--text-primary)">Algorithm Trade-offs:</strong> Dijkstra optimizes weighted cost (<code>w &ge; 0</code>); BFS minimizes hops; A* guides search via admissible heuristics.</li>
+              <li><strong style="color:var(--text-primary)">Edge <button type="button" class="glossary-term" data-glossary="relaxation">Relaxation</button>:</strong> <code>d(v) = min(d(v), d(u) + w(u, v))</code> updates tentative upper bounds.</li>
+              <li><strong style="color:var(--text-primary)"><button type="button" class="glossary-term" data-glossary="heap">Binary Min-Heap</button>:</strong> Extracts minimum tentative vertex in <code>O(log V)</code>, shaping <button type="button" class="glossary-term" data-glossary="complexity">time complexity</button> <code>O((V + E) log V)</code>.</li>
+              <li><strong style="color:var(--text-primary)">Algorithm Trade-offs:</strong> Dijkstra optimizes weighted cost (<code>w &ge; 0</code>); BFS minimizes hops; A* guides search via <button type="button" class="glossary-term" data-glossary="heuristic">admissible heuristics</button>.</li>
             </ul>
           </div>
 
@@ -1490,9 +1778,13 @@
           <p>Construct and modify <code>G = (V, E)</code> directly. Drag vertices, connect edges, edit weights <code>w(u, v)</code>, toggle directedness, or generate reproducible random networks.</p>
         </div>
         <div class="row">
+          <button class="btn btn-sm" id="gl-btn-undo" disabled title="Undo last graph change (Ctrl+Z)">&#8630; Undo</button>
+          <button class="btn btn-sm" id="gl-btn-redo" disabled title="Redo graph change (Ctrl+Y)">&#8631; Redo</button>
           <button class="btn btn-sm" id="gl-btn-reset">Reset Default (A&ndash;G)</button>
           <button class="btn btn-sm" id="gl-btn-report-af">Report Figure (A&ndash;F)</button>
           <button class="btn btn-sm btn-primary" id="gl-btn-spatial">Load Spatial Graph</button>
+          <button class="btn btn-sm btn-green" id="gl-btn-export-png" title="Download high-resolution PNG snapshot">Export PNG</button>
+          <button class="btn btn-sm" id="gl-btn-export-svg" title="Download crisp SVG vector diagram">Export SVG</button>
           <button class="btn btn-sm" id="gl-btn-export-json">Export JSON</button>
           <button class="btn btn-sm" id="gl-btn-import-json">Import JSON</button>
           <button class="btn btn-sm" id="gl-btn-share-url">Share URL</button>
@@ -1527,6 +1819,25 @@
                 <span class="legend-item" style="color:var(--text-secondary)"><span class="legend-swatch"></span> Regular Vertex</span>
                 <span style="margin-left:auto;color:var(--text-muted);" id="gl-mode-hint">Mode: Click node/edge to select, drag nodes to move.</span>
               </div>
+            </div>
+          </div>
+
+          <div class="card" id="gl-path-calc-card">
+            <div class="card-header">
+              <h2 class="card-title">Live Path Cost Calculator</h2>
+              <span class="badge badge-green" id="gl-calc-optimal-badge">Optimal Sum = 13</span>
+            </div>
+            <div id="gl-calc-optimal-chain" class="path-chain" style="margin-bottom:0.75rem;"></div>
+            <div style="border-top:1px solid var(--border-subtle);padding-top:0.65rem;">
+              <div class="row" style="justify-content:space-between;margin-bottom:0.45rem;">
+                <span style="font-size:0.8rem;color:var(--text-secondary);font-weight:600;">Test Your Own Route (click next neighbor):</span>
+                <div class="row" style="gap:0.4rem;">
+                  <span class="badge badge-slate" id="gl-custom-sum-badge">Your Sum: 0</span>
+                  <button class="btn btn-sm" id="gl-btn-custom-reset">Reset Route</button>
+                </div>
+              </div>
+              <div id="gl-custom-path-chain" class="path-chain" style="margin-bottom:0.5rem;"></div>
+              <div id="gl-custom-neighbors" class="row" style="gap:0.4rem;"></div>
             </div>
           </div>
 
@@ -1649,7 +1960,22 @@
                   <input id="gl-rand-seed" type="number" min="1" max="99999" value="2026" class="input" />
                 </div>
               </div>
+              <div class="grid-3" style="gap:0.5rem;align-items:end;">
+                <div class="field">
+                  <label for="gl-rand-wmin">Min Weight</label>
+                  <input id="gl-rand-wmin" type="number" min="1" max="50" value="1" class="input" />
+                </div>
+                <div class="field">
+                  <label for="gl-rand-wmax">Max Weight</label>
+                  <input id="gl-rand-wmax" type="number" min="2" max="99" value="18" class="input" />
+                </div>
+                <button class="btn btn-sm" id="gl-btn-rand-seed" title="Pick a fresh random seed">&#127922; New Seed</button>
+              </div>
               <button class="btn btn-amber" id="gl-btn-random">Generate Seeded Random Graph</button>
+              <div class="row" style="justify-content:space-between;background:var(--bg-input);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:0.42rem 0.6rem;">
+                <input id="gl-seed-code" type="text" class="input mono" value="RX-S2026-V8-D40-W1..18" style="border:none;background:transparent;padding:0;font-size:0.78rem;color:var(--cyan);flex:1;min-width:140px;" aria-label="Reproducible experiment seed code" />
+                <button class="btn btn-sm" id="gl-btn-load-seedcode" title="Replay graph from Seed Code">Load Code</button>
+              </div>
             </div>
           </div>
         </div>
@@ -1769,12 +2095,13 @@
     <section id="view-comparison" class="page-view">
       <div class="page-header">
         <div>
-          <h1>Algorithm Comparison Lab</h1>
-          <p>Compare <strong>Dijkstra&rsquo;s Algorithm</strong>, <strong>Breadth-First Search (BFS)</strong>, and <strong>A* Search</strong> on the active network or a spatial coordinate benchmark.</p>
+          <h1>Algorithm Arena &amp; Side-by-Side Comparison</h1>
+          <p>Run <strong>Dijkstra&rsquo;s Algorithm</strong>, <strong>Breadth-First Search (BFS)</strong>, and <strong>A* Search</strong> on the exact same graph. Watch their explored frontiers race live and compare path cost, explored nodes, and execution time.</p>
         </div>
         <div class="row">
           <button class="btn btn-sm" id="cmp-btn-use-spatial">Load Spatial Admissible Graph</button>
           <button class="btn btn-sm" id="cmp-btn-use-default">Load Default A&ndash;G Graph</button>
+          <button class="btn btn-green" id="cmp-btn-race">&#9654; Race Frontiers Live</button>
           <button class="btn btn-primary" id="cmp-btn-run">Run Comparison</button>
         </div>
       </div>
@@ -1790,6 +2117,7 @@
               <label for="cmp-target">Destination</label>
               <select id="cmp-target" class="input"></select>
             </div>
+            <span class="badge badge-slate" id="cmp-race-badge">Instant Snapshot</span>
           </div>
           <div id="cmp-heuristic-status" class="badge badge-slate">Checking spatial admissibility...</div>
         </div>
@@ -1832,25 +2160,38 @@
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">Quantitative &amp; Structural Comparison</h2>
+      <div class="grid-2" style="align-items:start;">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Quantitative &amp; Structural Comparison</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Algorithm</th>
+                  <th>Objective</th>
+                  <th>Resulting Path</th>
+                  <th>Hops</th>
+                  <th>Total Cost</th>
+                  <th>Explored</th>
+                  <th>Mean Runtime (&mu;s)</th>
+                  <th>Key Limitation / Requirement</th>
+                </tr>
+              </thead>
+              <tbody id="cmp-table-body"></tbody>
+            </table>
+          </div>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Algorithm</th>
-                <th>Optimization Objective</th>
-                <th>Resulting Path</th>
-                <th>Edge Count (Hops)</th>
-                <th>Total Weighted Cost</th>
-                <th>Explored Vertices</th>
-                <th>Key Limitation / Requirement</th>
-              </tr>
-            </thead>
-            <tbody id="cmp-table-body"></tbody>
-          </table>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Arena Scoreboard Chart</h2>
+            <span class="badge badge-cyan">Explored vs Cost vs Speed</span>
+          </div>
+          <div class="chart-box">
+            <svg id="svg-cmp-bars" viewBox="0 0 560 240" style="width:100%;height:auto;display:block;" aria-label="Algorithm Arena quantitative bar chart"></svg>
+          </div>
         </div>
       </div>
     </section>
@@ -1996,12 +2337,246 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" style="margin-bottom:1.15rem;">
         <div class="card-header">
           <h2 class="card-title">Interpretation of Experimental Data</h2>
         </div>
         <div id="perf-interpretation" style="font-size:0.9rem;color:var(--text-secondary);">
           Run an experiment to generate an objective data summary from your actual measured trials.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Mathematical Observatory &mdash; 2D Complexity Matrix (|V| &times; |E|)</h2>
+          <div class="row">
+            <span class="badge badge-slate" id="obs-sweep-badge">Ready</span>
+            <button class="btn btn-sm btn-primary" id="obs-btn-sweep">Measure |V| &times; |E| Surface</button>
+          </div>
+        </div>
+        <p style="font-size:0.88rem;color:var(--text-secondary);margin-top:0;">
+          Measure how varying <strong>both</strong> vertex count <code>|V|</code> and branching degree <code>|E| / |V|</code> shifts real execution runtime for Binary Min-Heap <code>O((V+E) log V)</code> versus Linear Array Scan <code>O(V&sup2;)</code>.
+        </p>
+        <div id="obs-heatmap-container" class="obs-heatmap" aria-live="polite">
+          <div class="obs-cell" style="grid-column:1 / -1;color:var(--text-muted);padding:1rem;">
+            Click &ldquo;Measure |V| &times; |E| Surface&rdquo; to benchmark 16 live topology combinations.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         06. WHAT IF? LABORATORY & RESEARCH PLAYGROUND
+         ============================================================ -->
+    <section id="view-what-if" class="page-view">
+      <div class="page-header">
+        <div>
+          <h1>What If? Laboratory &amp; Research Playground</h1>
+          <p>Perturb edge weights dynamically to observe optimal-path tipping points side by side, and investigate real-world routing systems by assigning your own edge weights.</p>
+        </div>
+        <div class="row">
+          <button class="btn btn-sm" id="wi-btn-capture">Snapshot New Baseline</button>
+          <button class="btn btn-sm btn-amber" id="wi-btn-reset">Revert to Baseline</button>
+          <button class="btn btn-sm btn-green" id="wi-btn-apply">Apply Modified Weights to Graph Lab</button>
+        </div>
+      </div>
+
+      <div id="wi-diff-banner" class="callout" style="margin-bottom:1.15rem;">
+        Adjust any edge slider below to compare the original baseline path against the modified What-If optimal route.
+      </div>
+
+      <div class="lab-layout" style="margin-bottom:1.35rem;">
+        <div class="stack">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Baseline Path (Old)</h2>
+                <span class="badge badge-cyan" id="wi-old-badge">Cost: 13</span>
+              </div>
+              <div class="svg-stage" style="margin-bottom:0.65rem;">
+                <svg id="svg-whatif-old" viewBox="0 0 800 460" aria-label="Baseline shortest path diagram"></svg>
+              </div>
+              <div id="wi-old-chain" class="path-chain"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Modified What-If Path (New)</h2>
+                <span class="badge badge-green" id="wi-new-badge">Cost: 13</span>
+              </div>
+              <div class="svg-stage" style="margin-bottom:0.65rem;">
+                <svg id="svg-whatif-new" viewBox="0 0 800 460" aria-label="What-If modified shortest path diagram"></svg>
+              </div>
+              <div id="wi-new-chain" class="path-chain"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Live Edge Weight Sliders</h2>
+            <span class="badge badge-slate" id="wi-changed-count">0 changed</span>
+          </div>
+          <div class="row" style="margin-bottom:0.75rem;">
+            <button class="btn btn-sm btn-amber" id="wi-preset-congestion" title="Add +5 weight to edges along baseline path">+5 Congestion on Best Path</button>
+            <button class="btn btn-sm btn-danger" id="wi-preset-closure" title="Simulate a severe bottleneck (weight = 25) on first optimal edge">Close First Optimal Link</button>
+          </div>
+          <div class="whatif-slider-list" id="wi-edge-sliders"></div>
+        </div>
+      </div>
+
+      <!-- Research Playground -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Research Playground &mdash; Real-World Scenario Investigation</h2>
+          <div class="row">
+            <select id="rp-scenario-select" class="input" style="padding:0.32rem 0.6rem;">
+              <option value="ambulance">Urban Ambulance Dispatch (Minutes)</option>
+              <option value="ospf">Internet OSPF Fiber Backbone (ms Latency)</option>
+              <option value="logistics">Maritime &amp; Rail Supply Chain (Cost Units)</option>
+              <option value="rescue">Alpine Search &amp; Rescue (Energy / Risk Index)</option>
+            </select>
+            <button class="btn btn-sm btn-primary" id="rp-btn-send-lab">Send Scenario to Main Graph Lab</button>
+          </div>
+        </div>
+        <p id="rp-scenario-desc" style="font-size:0.88rem;color:var(--text-secondary);margin-top:0;"></p>
+        <div class="lab-layout">
+          <div class="svg-stage">
+            <svg id="svg-research" viewBox="0 0 800 460" aria-label="Research Playground real-world weighted scenario"></svg>
+            <div class="svg-legend">
+              <span class="legend-item" style="color:var(--green)"><span class="legend-swatch"></span> Dijkstra Optimal</span>
+              <span class="legend-item" style="color:var(--cyan)"><span class="legend-swatch"></span> Source</span>
+              <span class="legend-item" style="color:var(--amber)"><span class="legend-swatch"></span> Destination</span>
+              <span style="margin-left:auto;font-family:var(--font-mono);" id="rp-summary-text"></span>
+            </div>
+          </div>
+          <div class="stack">
+            <div id="rp-bottleneck-callout" class="callout green"></div>
+            <div class="whatif-slider-list" id="rp-edge-controls" style="max-height:280px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         07. BEYOND NAVIGATION — UNIVERSAL GRAPH MODELS
+         ============================================================ -->
+    <section id="view-beyond" class="page-view">
+      <div class="page-header">
+        <div>
+          <h1>Beyond Navigation &mdash; Graphs Across All Sciences</h1>
+          <p>Shortest-path algorithms are not limited to road maps. Whenever a natural or engineered system transfers signal, energy, matter, or life through weighted transitions, optimal flow obeys <code>d(s, t) = min &Sigma; w(e)</code>.</p>
+        </div>
+        <button class="btn btn-sm btn-primary" id="beyond-btn-reset-all">Reset All 4 Scientific Labs</button>
+      </div>
+
+      <div class="grid-2" id="beyond-labs-grid">
+        <!-- 1. Neural Networks -->
+        <div class="card beyond-domain-card beyond-domain-accent-neural">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" style="color:#a5b4fc;">1. Neural Networks &mdash; Cortical Signal Routing</h2>
+              <span style="font-size:0.78rem;color:var(--text-secondary);">Vertices: Brain regions &middot; Weights: Synaptic conduction delay (ms)</span>
+            </div>
+            <span class="badge badge-cyan" id="bn-neural-badge">Delay: 14 ms</span>
+          </div>
+          <div class="svg-stage">
+            <svg id="svg-bn-neural" viewBox="0 0 640 330" aria-label="Neural connectome shortest path"></svg>
+          </div>
+          <div class="row" style="justify-content:space-between;">
+            <label class="toggle-label">
+              <input type="checkbox" id="bn-neural-lesion" />
+              <span>Simulate Parietal Lesion (Delay &rarr; 50 ms)</span>
+            </label>
+            <div class="row" style="gap:0.4rem;">
+              <label for="bn-neural-slider" style="font-size:0.78rem;color:var(--text-secondary);">Thalamus&rarr;PFC Weight:</label>
+              <input id="bn-neural-slider" type="range" min="1" max="20" value="6" />
+              <span class="mono" id="bn-neural-slider-val" style="font-size:0.8rem;">6 ms</span>
+            </div>
+          </div>
+          <div id="bn-neural-chain" class="path-chain"></div>
+          <p id="bn-neural-note" style="font-size:0.82rem;color:var(--text-secondary);margin:0;"></p>
+        </div>
+
+        <!-- 2. Electrical Grids -->
+        <div class="card beyond-domain-card beyond-domain-accent-grid">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" style="color:var(--amber);">2. Electrical Grids &mdash; Minimum-Loss Dispatch</h2>
+              <span style="font-size:0.78rem;color:var(--text-secondary);">Vertices: Substations &middot; Weights: Transmission resistance R (&Omega;)</span>
+            </div>
+            <span class="badge badge-amber" id="bn-grid-badge">Min Resistance</span>
+          </div>
+          <div class="svg-stage">
+            <svg id="svg-bn-grid" viewBox="0 0 640 330" aria-label="Electrical grid minimum resistance routing"></svg>
+          </div>
+          <div class="row" style="justify-content:space-between;">
+            <label class="toggle-label">
+              <input type="checkbox" id="bn-grid-fault" />
+              <span>Trip North Line Breaker (R &rarr; 80 &Omega;)</span>
+            </label>
+            <div class="row" style="gap:0.4rem;">
+              <label for="bn-grid-slider" style="font-size:0.78rem;color:var(--text-secondary);">East Thermal Load R:</label>
+              <input id="bn-grid-slider" type="range" min="1" max="25" value="4" />
+              <span class="mono" id="bn-grid-slider-val" style="font-size:0.8rem;">4 &Omega;</span>
+            </div>
+          </div>
+          <div id="bn-grid-chain" class="path-chain"></div>
+          <p id="bn-grid-note" style="font-size:0.82rem;color:var(--text-secondary);margin:0;"></p>
+        </div>
+
+        <!-- 3. Chemical Networks -->
+        <div class="card beyond-domain-card beyond-domain-accent-chem">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" style="color:var(--cyan);">3. Chemical Networks &mdash; Reaction Synthesis</h2>
+              <span style="font-size:0.78rem;color:var(--text-secondary);">Vertices: Intermediates &middot; Weights: Activation Energy &Delta;G&ddagger; (kJ/mol)</span>
+            </div>
+            <span class="badge badge-cyan" id="bn-chem-badge">Barrier Sum</span>
+          </div>
+          <div class="svg-stage">
+            <svg id="svg-bn-chem" viewBox="0 0 640 330" aria-label="Chemical synthesis minimum activation energy pathway"></svg>
+          </div>
+          <div class="row" style="justify-content:space-between;">
+            <label class="toggle-label">
+              <input type="checkbox" id="bn-chem-catalyst" />
+              <span>Add Pd/C Catalyst (Cuts Aniline Step to 12 kJ/mol)</span>
+            </label>
+            <div class="row" style="gap:0.4rem;">
+              <label for="bn-chem-slider" style="font-size:0.78rem;color:var(--text-secondary);">Direct Phenol Barrier:</label>
+              <input id="bn-chem-slider" type="range" min="10" max="90" value="48" />
+              <span class="mono" id="bn-chem-slider-val" style="font-size:0.8rem;">48 kJ</span>
+            </div>
+          </div>
+          <div id="bn-chem-chain" class="path-chain"></div>
+          <p id="bn-chem-note" style="font-size:0.82rem;color:var(--text-secondary);margin:0;"></p>
+        </div>
+
+        <!-- 4. Ecological Networks -->
+        <div class="card beyond-domain-card beyond-domain-accent-eco">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" style="color:var(--green);">4. Ecological Networks &mdash; Habitat Corridors</h2>
+              <span style="font-size:0.78rem;color:var(--text-secondary);">Vertices: Protected Habitats &middot; Weights: Migration Resistance Score</span>
+            </div>
+            <span class="badge badge-green" id="bn-eco-badge">Least-Cost Corridor</span>
+          </div>
+          <div class="svg-stage">
+            <svg id="svg-bn-eco" viewBox="0 0 640 330" aria-label="Ecological wildlife corridor shortest path"></svg>
+          </div>
+          <div class="row" style="justify-content:space-between;">
+            <label class="toggle-label">
+              <input type="checkbox" id="bn-eco-bridge" />
+              <span>Build Wildlife Highway Overpass (Risk 42 &rarr; 4)</span>
+            </label>
+            <div class="row" style="gap:0.4rem;">
+              <label for="bn-eco-slider" style="font-size:0.78rem;color:var(--text-secondary);">Wetland Drought Stress:</label>
+              <input id="bn-eco-slider" type="range" min="2" max="30" value="7" />
+              <span class="mono" id="bn-eco-slider-val" style="font-size:0.8rem;">7</span>
+            </div>
+          </div>
+          <div id="bn-eco-chain" class="path-chain"></div>
+          <p id="bn-eco-note" style="font-size:0.82rem;color:var(--text-secondary);margin:0;"></p>
         </div>
       </div>
     </section>
@@ -2428,6 +3003,37 @@
     </div>
   </aside>
 
+  <!-- Interactive Glossary Modal -->
+  <div id="glossary-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="glossary-modal-title">
+    <div class="modal-panel">
+      <div class="card-header">
+        <h2 class="card-title" id="glossary-modal-title">&#128214; Interactive Mathematical Glossary</h2>
+        <button class="btn btn-sm btn-danger" id="glossary-btn-close">Close</button>
+      </div>
+      <div class="row" style="margin-bottom:0.65rem;">
+        <input id="glossary-search" type="text" class="input" placeholder="Filter terms (e.g. relaxation, complexity, heap)..." style="flex:1;" />
+      </div>
+      <div id="glossary-detail" class="callout" style="margin-bottom:0.75rem;">
+        Select any term card below or click underlined terms anywhere in ROUTEX to inspect its formal definition and worked example.
+      </div>
+      <div id="glossary-grid" class="glossary-grid"></div>
+    </div>
+  </div>
+
+  <!-- Research Achievements Modal -->
+  <div id="achievements-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="ach-modal-title">
+    <div class="modal-panel">
+      <div class="card-header">
+        <h2 class="card-title" id="ach-modal-title">&#127942; ROUTEX Exhibition Achievements</h2>
+        <button class="btn btn-sm btn-danger" id="ach-btn-close">Close</button>
+      </div>
+      <p style="font-size:0.88rem;color:var(--text-secondary);margin-top:0;">
+        Complete hands-on computational investigations across Graph Lab, Algorithm Arena, What If? Lab, Observatory, and Beyond Navigation to unlock all 7 mathematical mastery badges.
+      </p>
+      <div id="ach-grid" class="ach-grid"></div>
+    </div>
+  </div>
+
   <div class="toast-region" id="toast-region" aria-live="polite"></div>
 
   <script>
@@ -2490,6 +3096,45 @@
           this.targetId = null;
           this._nextEdgeNum = 1;
           this._listeners = [];
+          this._undoStack = [];
+          this._redoStack = [];
+          this._historyLock = false;
+        }
+
+        pushHistory() {
+          if (this._historyLock || this.nodes.length === 0 && this.edges.length === 0 && this._undoStack.length === 0) return;
+          const snap = JSON.stringify(this.toJSON());
+          if (this._undoStack.length && this._undoStack[this._undoStack.length - 1] === snap) return;
+          this._undoStack.push(snap);
+          if (this._undoStack.length > 45) this._undoStack.shift();
+          this._redoStack = [];
+        }
+
+        canUndo() { return this._undoStack.length > 0; }
+        canRedo() { return this._redoStack.length > 0; }
+
+        undo() {
+          if (!this._undoStack.length) return false;
+          const curr = JSON.stringify(this.toJSON());
+          this._redoStack.push(curr);
+          const prev = JSON.parse(this._undoStack.pop());
+          this._historyLock = true;
+          this.fromJSON(prev);
+          this._historyLock = false;
+          this.notify("history");
+          return true;
+        }
+
+        redo() {
+          if (!this._redoStack.length) return false;
+          const curr = JSON.stringify(this.toJSON());
+          this._undoStack.push(curr);
+          const next = JSON.parse(this._redoStack.pop());
+          this._historyLock = true;
+          this.fromJSON(next);
+          this._historyLock = false;
+          this.notify("history");
+          return true;
         }
 
         subscribe(fn) {
@@ -2501,6 +3146,7 @@
         }
 
         loadDefaultSample() {
+          this.pushHistory();
           this.directed = false;
           this.dijkstraSafe = true;
           this._nextEdgeNum = 1;
@@ -2538,6 +3184,7 @@
         }
 
         loadSpatialSample() {
+          this.pushHistory();
           this.directed = false;
           this.dijkstraSafe = true;
           this._nextEdgeNum = 1;
@@ -2571,6 +3218,7 @@
         }
 
         loadReportPresetAtoF() {
+          this.pushHistory();
           this.directed = false;
           this.dijkstraSafe = true;
           this._nextEdgeNum = 1;
@@ -2646,6 +3294,7 @@
           }
 
           const hasNeg = edges.some((e) => e.weight < 0);
+          this.pushHistory();
           this.nodes = nodes;
           this.edges = edges;
           this._nextEdgeNum = nextNum;
@@ -2658,6 +3307,7 @@
         }
 
         clear() {
+          this.pushHistory();
           this.nodes = [];
           this.edges = [];
           this.sourceId = null;
@@ -2692,6 +3342,7 @@
         }
 
         addNode(x, y, preferredLabel = "") {
+          this.pushHistory();
           const label = this.generateUniqueLabel(preferredLabel);
           const id = label;
           const clampedX = Math.max(36, Math.min(764, Math.round(x)));
@@ -2713,6 +3364,7 @@
           if (duplicate) return { ok: false, error: `Label "${trimmed}" already exists.` };
           const node = this.getNode(id);
           if (!node) return { ok: false, error: "Vertex not found." };
+          this.pushHistory();
           node.label = trimmed;
           this.notify("rename-node");
           return { ok: true };
@@ -2721,6 +3373,7 @@
         deleteNode(id) {
           const idx = this.nodes.findIndex((n) => n.id === id);
           if (idx === -1) return false;
+          this.pushHistory();
           this.nodes.splice(idx, 1);
           this.edges = this.edges.filter((e) => e.u !== id && e.v !== id);
           if (this.sourceId === id) {
@@ -2750,10 +3403,12 @@
               : ((e.u === u && e.v === v) || (e.u === v && e.v === u))
           );
           if (existing) {
+            this.pushHistory();
             existing.weight = w;
             this.notify("edit-edge");
             return { ok: true, edge: existing, updated: true };
           }
+          this.pushHistory();
           const edge = { id: `e${this._nextEdgeNum++}`, u, v, weight: w };
           this.edges.push(edge);
           this.notify("add-edge");
@@ -2770,23 +3425,24 @@
           }
           const edge = this.getEdge(edgeId);
           if (!edge) return { ok: false, error: "Edge not found." };
+          this.pushHistory();
           edge.weight = w;
           this.notify("edit-edge");
           return { ok: true };
         }
 
         deleteEdge(edgeId) {
-          const before = this.edges.length;
+          const exists = this.edges.some((e) => e.id === edgeId);
+          if (!exists) return false;
+          this.pushHistory();
           this.edges = this.edges.filter((e) => e.id !== edgeId);
-          if (this.edges.length !== before) {
-            this.notify("delete-edge");
-            return true;
-          }
-          return false;
+          this.notify("delete-edge");
+          return true;
         }
 
         setDirected(directed) {
           if (this.directed === directed) return { removedCount: 0 };
+          this.pushHistory();
           this.directed = directed;
           let removedCount = 0;
           if (!directed) {
@@ -2821,9 +3477,13 @@
           return this.edges.some((e) => e.weight < 0);
         }
 
-        generateRandom(count, densityPct, seed) {
+        generateRandom(count, densityPct, seed, wMin = 1, wMax = 18) {
+          this.pushHistory();
           const n = Math.max(2, Math.min(20, Number(count) || 8));
           const density = Math.max(15, Math.min(100, Number(densityPct) || 40)) / 100;
+          const lo = Math.max(1, Math.min(50, Math.round(Number(wMin) || 1)));
+          const hi = Math.max(lo + 1, Math.min(99, Math.round(Number(wMax) || 18)));
+          const span = hi - lo + 1;
           const rng = mulberry32(Number(seed) || 2026);
 
           this.nodes = [];
@@ -2843,7 +3503,7 @@
 
           // Build a spanning chain first so the graph starts connected, then add random edges
           for (let i = 0; i < n - 1; i++) {
-            const w = 1 + Math.floor(rng() * 14);
+            const w = lo + Math.floor(rng() * span);
             this.edges.push({
               id: `e${this._nextEdgeNum++}`,
               u: this.nodes[i].id,
@@ -2858,7 +3518,7 @@
               if (rng() < density) {
                 const u = this.directed && rng() < 0.5 ? this.nodes[j].id : this.nodes[i].id;
                 const v = u === this.nodes[i].id ? this.nodes[j].id : this.nodes[i].id;
-                const w = 1 + Math.floor(rng() * 18);
+                const w = lo + Math.floor(rng() * span);
                 this.edges.push({ id: `e${this._nextEdgeNum++}`, u, v, weight: w });
               }
             }
@@ -4161,9 +4821,11 @@
         });
         // Refresh tab-specific views on entry
         if (tabId === "overview") renderOverview();
-        if (tabId === "graph-lab") renderGraphLab();
+        if (tabId === "graph-lab") { renderGraphLab(); if (typeof renderPathCalculator === "function") renderPathCalculator(); }
         if (tabId === "visualizer") syncVisualizerDropdowns();
         if (tabId === "comparison") renderComparisonLab();
+        if (tabId === "what-if" && typeof renderWhatIfLab === "function") renderWhatIfLab(false);
+        if (tabId === "beyond" && typeof renderBeyondNavigation === "function") renderBeyondNavigation();
         if (tabId === "theory") renderTheoryLiveRep();
         if (tabId === "physical") renderPhysicalCompanion();
       }
@@ -4706,7 +5368,12 @@
         const n = document.getElementById("gl-rand-n").value;
         const d = document.getElementById("gl-rand-density").value;
         const s = document.getElementById("gl-rand-seed").value;
-        graph.generateRandom(n, d, s);
+        const wMin = document.getElementById("gl-rand-wmin")?.value || 1;
+        const wMax = document.getElementById("gl-rand-wmax")?.value || 18;
+        graph.generateRandom(n, d, s, wMin, wMax);
+        const codeEl = document.getElementById("gl-seed-code");
+        if (codeEl) codeEl.value = `RX-S${s}-V${n}-D${d}-W${wMin}..${wMax}`;
+        if (typeof unlockAchievement === "function") unlockAchievement("architect");
         showToast(`Generated seeded random graph (|V|=${n}, seed=${s}).`, "success");
       });
 
@@ -5052,6 +5719,19 @@
           document.getElementById("cmp-meta-astar").innerHTML = `<span style="color:#fca5a5;">${escapeHtml(aRes.error)}</span>`;
         }
 
+        // Microsecond precision benchmarking over repeated iterations on active graph
+        const measureUs = (fn) => {
+          const reps = 80;
+          fn();
+          const t0 = performance.now();
+          for (let i = 0; i < reps; i++) fn();
+          const t1 = performance.now();
+          return Math.max(0.1, ((t1 - t0) * 1000) / reps);
+        };
+        const dUs = measureUs(() => dijkstraWithTrace(graph, sId, tId));
+        const bUs = measureUs(() => bfsSearch(graph, sId, tId));
+        const aUs = measureUs(() => astarSearch(graph, sId, tId));
+
         // Comparison Table
         const tbody = document.getElementById("cmp-table-body");
         const pathTxt = (p) => (p && p.length ? p.map(lbl).join(" \u2192 ") : "No path");
@@ -5063,6 +5743,12 @@
             hops: dRes.valid && dRes.path.length ? dRes.path.length - 1 : "\u2014",
             cost: dRes.valid ? fmtNum(dRes.distance) : "\u2014",
             explored: dRes.valid ? dRes.visitedCount : "\u2014",
+            us: dRes.valid ? `${dUs.toFixed(1)} \u00B5s` : "\u2014",
+            rawCost: dRes.valid && Number.isFinite(dRes.distance) ? dRes.distance : 0,
+            rawExplored: dRes.valid ? dRes.visitedCount : 0,
+            rawUs: dRes.valid ? dUs : 0,
+            color: "#22d3ee",
+            shortName: "Dijkstra",
             lim: "Requires non-negative edge weights (w \u2265 0); explores radially without goal bias."
           },
           {
@@ -5072,6 +5758,12 @@
             hops: bRes.valid && bRes.path.length ? bRes.edgeCount : "\u2014",
             cost: bRes.valid && bRes.path.length ? `${fmtNum(bRes.weightedCost)} (unoptimized)` : "\u2014",
             explored: bRes.valid ? bRes.visitedCount : "\u2014",
+            us: bRes.valid ? `${bUs.toFixed(1)} \u00B5s` : "\u2014",
+            rawCost: bRes.valid && Number.isFinite(bRes.weightedCost) ? bRes.weightedCost : 0,
+            rawExplored: bRes.valid ? bRes.visitedCount : 0,
+            rawUs: bRes.valid ? bUs : 0,
+            color: "#f59e0b",
+            shortName: "BFS",
             lim: "Ignores edge weights; does NOT minimize weighted path cost."
           },
           {
@@ -5081,6 +5773,12 @@
             hops: aRes.valid && aRes.path.length ? aRes.path.length - 1 : "\u2014",
             cost: aRes.valid ? fmtNum(aRes.cost) : "\u2014",
             explored: aRes.valid ? aRes.visitedCount : "\u2014",
+            us: aRes.valid ? `${aUs.toFixed(1)} \u00B5s` : "\u2014",
+            rawCost: aRes.valid && Number.isFinite(aRes.cost) ? aRes.cost : 0,
+            rawExplored: aRes.valid ? aRes.visitedCount : 0,
+            rawUs: aRes.valid ? aUs : 0,
+            color: "#10b981",
+            shortName: "A*",
             lim: "Requires w \u2265 0 and an admissible heuristic h(n) \u2264 true distance; reduces to Dijkstra when h(n) = 0."
           }
         ];
@@ -5093,10 +5791,140 @@
             <td class="mono">${escapeHtml(String(r.hops))}</td>
             <td class="mono">${escapeHtml(String(r.cost))}</td>
             <td class="mono">${escapeHtml(String(r.explored))}</td>
+            <td class="mono">${escapeHtml(String(r.us))}</td>
             <td style="color:var(--text-secondary);">${escapeHtml(r.lim)}</td>
           </tr>
         `).join("");
+
+        // Arena Scoreboard Visual Bar Chart
+        const barSvg = document.getElementById("svg-cmp-bars");
+        if (barSvg) {
+          barSvg.innerHTML = "";
+          const W = 560, H = 240;
+          const groups = [
+            { label: "Total Path Cost", key: "rawCost", unit: "" },
+            { label: "Explored Nodes", key: "rawExplored", unit: "v" },
+            { label: "Runtime (\u00B5s)", key: "rawUs", unit: "\u00B5s" }
+          ];
+          const colW = (W - 40) / groups.length;
+          groups.forEach((grp, gi) => {
+            const gx = 28 + gi * colW;
+            const maxVal = Math.max(1, ...rows.map((r) => r[grp.key]));
+            barSvg.appendChild(svgEl("text", {
+              class: "rx-chart-text",
+              x: gx + colW / 2 - 8, y: 24, "text-anchor": "middle",
+              fill: "#94a3b8", "font-size": "11.5", "font-weight": "700"
+            }, grp.label));
+
+            rows.forEach((r, ri) => {
+              const bx = gx + ri * 48;
+              const val = r[grp.key];
+              const bh = Math.max(6, (val / maxVal) * 145);
+              const by = 195 - bh;
+              barSvg.appendChild(svgEl("rect", {
+                x: bx, y: by, width: 34, height: bh, rx: 5,
+                fill: r.color, opacity: 0.85
+              }));
+              barSvg.appendChild(svgEl("text", {
+                class: "rx-chart-text",
+                x: bx + 17, y: by - 5, "text-anchor": "middle",
+                fill: "#cbd5e1", "font-size": "10", "font-family": "ui-monospace, monospace"
+              }, grp.key === "rawUs" ? val.toFixed(1) : fmtNum(val)));
+              barSvg.appendChild(svgEl("text", {
+                class: "rx-chart-text",
+                x: bx + 17, y: 214, "text-anchor": "middle",
+                fill: "#94a3b8", "font-size": "10", "font-weight": "600"
+              }, r.shortName));
+            });
+          });
+        }
+        if (typeof unlockAchievement === "function" && activeTab === "comparison") {
+          unlockAchievement("analyst");
+        }
       }
+
+      // Arena simultaneous frontier race
+      let cmpRaceTimer = null;
+      function stopComparisonRace() {
+        if (cmpRaceTimer) {
+          clearInterval(cmpRaceTimer);
+          cmpRaceTimer = null;
+        }
+        const badge = document.getElementById("cmp-race-badge");
+        if (badge) badge.textContent = "Race Complete";
+      }
+
+      document.getElementById("cmp-btn-race")?.addEventListener("click", () => {
+        stopComparisonRace();
+        const sId = document.getElementById("cmp-source").value || graph.sourceId;
+        const tId = document.getElementById("cmp-target").value || graph.targetId;
+        const dRes = dijkstraWithTrace(graph, sId, tId);
+        const bRes = bfsSearch(graph, sId, tId);
+        const aRes = astarSearch(graph, sId, tId);
+
+        const dOrder = [];
+        if (dRes.valid) {
+          for (const snap of dRes.snapshots) {
+            if (snap.currentNode && !dOrder.includes(snap.currentNode)) dOrder.push(snap.currentNode);
+          }
+        }
+        const bOrder = bRes.valid ? Array.from(bRes.visitedSet || []) : [];
+        const aOrder = aRes.valid ? Array.from(aRes.visitedSet || []) : [];
+        const maxTicks = Math.max(dOrder.length, bOrder.length, aOrder.length, 1);
+
+        let tick = 0;
+        const raceBadge = document.getElementById("cmp-race-badge");
+        raceBadge.textContent = `Racing 0 / ${maxTicks}`;
+
+        const renderTick = () => {
+          tick++;
+          raceBadge.textContent = `Racing ${Math.min(tick, maxTicks)} / ${maxTicks}`;
+          const buildPartial = (order, currentIdx, path, done) => {
+            const st = {};
+            const vis = new Set(order.slice(0, currentIdx));
+            const curr = order[currentIdx - 1];
+            const optSet = done ? new Set(path || []) : new Set();
+            for (const n of graph.nodes) {
+              if (optSet.has(n.id)) st[n.id] = "optimal";
+              else if (!done && n.id === curr) st[n.id] = "current";
+              else if (vis.has(n.id)) st[n.id] = "visited";
+              else st[n.id] = "unvisited";
+            }
+            return st;
+          };
+
+          const doneD = tick >= dOrder.length;
+          const doneB = tick >= bOrder.length;
+          const doneA = tick >= aOrder.length;
+
+          renderGraphToSvg(document.getElementById("svg-cmp-dijkstra"), graph, {
+            sourceId: sId, targetId: tId, compact: true,
+            nodeStates: buildPartial(dOrder, tick, dRes.path, doneD),
+            optimalNodes: doneD ? new Set(dRes.path) : new Set(),
+            optimalEdges: doneD ? new Set(dRes.pathEdgeIds || []) : new Set()
+          });
+          renderGraphToSvg(document.getElementById("svg-cmp-bfs"), graph, {
+            sourceId: sId, targetId: tId, compact: true,
+            nodeStates: buildPartial(bOrder, tick, bRes.path, doneB),
+            optimalNodes: doneB ? new Set(bRes.path) : new Set(),
+            optimalEdges: doneB ? new Set(bRes.pathEdgeIds || []) : new Set()
+          });
+          renderGraphToSvg(document.getElementById("svg-cmp-astar"), graph, {
+            sourceId: sId, targetId: tId, compact: true,
+            nodeStates: buildPartial(aOrder, tick, aRes.path, doneA),
+            optimalNodes: doneA ? new Set(aRes.path) : new Set(),
+            optimalEdges: doneA ? new Set(aRes.pathEdgeIds || []) : new Set()
+          });
+
+          if (tick >= maxTicks) {
+            stopComparisonRace();
+            renderComparisonLab(false);
+          }
+        };
+
+        renderTick();
+        cmpRaceTimer = setInterval(renderTick, 360);
+      });
 
       document.getElementById("cmp-btn-run").addEventListener("click", () => renderComparisonLab(false));
       document.getElementById("cmp-source").addEventListener("change", () => renderComparisonLab(false));
@@ -5405,6 +6233,7 @@
           badge.className = "badge badge-green";
           badge.textContent = `Completed (${results.length} rows)`;
           renderPerformanceResults();
+          if (typeof unlockAchievement === "function") unlockAchievement("observatory");
           showToast("Performance experiment completed.", "success");
         } finally {
           runBtn.disabled = false;
@@ -5747,15 +6576,24 @@
          ===================================================================== */
       graph.subscribe((_, reason) => {
         updateHeaderPills();
-        const resetRoles = ["reset", "spatial", "random", "clear", "role-change"].includes(reason);
+        const resetRoles = ["reset", "spatial", "random", "clear", "role-change", "history"].includes(reason);
         if (resetRoles || !graph.getNode(vizState.sourceId)) vizState.sourceId = graph.sourceId;
         if (resetRoles || !graph.getNode(vizState.targetId)) vizState.targetId = graph.targetId;
 
         if (activeTab === "overview") renderOverview();
-        if (activeTab === "graph-lab") renderGraphLab();
+        if (activeTab === "graph-lab") {
+          renderGraphLab();
+          if (typeof renderPathCalculator === "function") renderPathCalculator();
+        }
         if (activeTab === "comparison") renderComparisonLab(resetRoles);
+        if (activeTab === "what-if" && typeof renderWhatIfLab === "function") renderWhatIfLab(reason !== "what-if-sync");
         if (activeTab === "theory") renderTheoryLiveRep();
         if (activeTab === "physical" && physUseCurrent) renderPhysicalCompanion();
+
+        if (typeof updateUndoRedoButtons === "function") updateUndoRedoButtons();
+        if (["add-node", "edit-edge", "add-edge", "rename-node", "delete-node", "delete-edge"].includes(reason)) {
+          if (typeof unlockAchievement === "function") unlockAchievement("explorer");
+        }
 
         // Keep Visualizer synchronized and reset stale traces whenever topology/weights change
         initVisualizer(activeTab === "visualizer");
@@ -5782,6 +6620,8 @@
       if (!loadFromHashIfPresent()) {
         graph.loadDefaultSample();
       }
+      graph._undoStack = [];
+      graph._redoStack = [];
       renderOverview();
       renderGraphLab();
       initVisualizer(true);
@@ -6138,6 +6978,1061 @@
           goToTourStep(tourState.stepIndex - 1);
         }
       });
+
+      /* =====================================================================
+         17. PREMIUM LAB UTILITIES, WHAT-IF LAB, RESEARCH PLAYGROUND,
+             OBSERVATORY MATRIX & BEYOND NAVIGATION CONTROLLERS
+         ===================================================================== */
+
+      // --- A. Shared Path Formatting & Lightweight Sub-Model Builder ---
+      function buildSubGraphModel(spec) {
+        const m = new GraphModel();
+        m._historyLock = true;
+        m.directed = Boolean(spec.directed);
+        m.dijkstraSafe = true;
+        m.nodes = spec.nodes.map((n) => ({ ...n }));
+        m.edges = spec.edges.map((e, idx) => ({ id: e.id || `e${idx + 1}`, u: e.u, v: e.v, weight: Number(e.weight), note: e.note || "" }));
+        m._nextEdgeNum = m.edges.length + 1;
+        m.sourceId = spec.sourceId;
+        m.targetId = spec.targetId;
+        return m;
+      }
+
+      function renderPathSumPills(containerEl, model, pathIds, cost, unit = "") {
+        if (!containerEl) return;
+        if (!pathIds || pathIds.length === 0 || cost === Infinity) {
+          containerEl.innerHTML = `<span class="badge badge-red">No valid path available</span>`;
+          return;
+        }
+        const adj = model.buildAdjacencyList();
+        const parts = [];
+        let running = 0;
+        for (let i = 0; i < pathIds.length; i++) {
+          const nid = pathIds[i];
+          const lbl = model.getNode(nid)?.label || nid;
+          parts.push(`<span class="path-node-pill">${escapeHtml(lbl)}</span>`);
+          if (i < pathIds.length - 1) {
+            const nxt = pathIds[i + 1];
+            const link = (adj.get(nid) || []).find((a) => a.to === nxt);
+            const w = link ? link.weight : 0;
+            running += w;
+            parts.push(`<span class="path-edge-plus">+ ${fmtNum(w)} &rarr;</span>`);
+          }
+        }
+        const uStr = unit ? ` ${escapeHtml(unit)}` : "";
+        parts.push(`<span class="badge badge-green">= ${fmtNum(running)}${uStr}</span>`);
+        containerEl.innerHTML = parts.join(" ");
+      }
+
+      // --- B. Dark / Light Mathematical Laboratory Theme ---
+      const THEME_STORAGE_KEY = "routex_theme_v1";
+      const themeToggleBtn = document.getElementById("btn-theme-toggle");
+
+      function applyTheme(theme) {
+        const isLight = theme === "light";
+        document.documentElement.dataset.theme = isLight ? "light" : "dark";
+        if (themeToggleBtn) {
+          themeToggleBtn.innerHTML = isLight ? "&#9790; Dark Mode" : "&#9788; Light Mode";
+        }
+        try { localStorage.setItem(THEME_STORAGE_KEY, isLight ? "light" : "dark"); } catch (_) {}
+        if (activeTab === "performance") renderPerformanceResults();
+      }
+
+      (() => {
+        let saved = "dark";
+        try { saved = localStorage.getItem(THEME_STORAGE_KEY) || "dark"; } catch (_) {}
+        applyTheme(saved);
+      })();
+
+      themeToggleBtn?.addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+        applyTheme(next);
+        showToast(`Switched to ${next === "light" ? "Light Drafting Vellum" : "Dark Navy Laboratory"} theme.`, "info");
+      });
+
+      // --- C. Achievement System (7 Research Badges) ---
+      const ACH_STORAGE_KEY = "routex_achievements_v1";
+      const ACHIEVEMENTS = [
+        { id: "explorer", title: "Graph Explorer", desc: "Construct or edit vertices and weighted edges in Graph Lab." },
+        { id: "pathfinder", title: "Pathfinder", desc: "Complete a step-by-step Dijkstra execution in Visualizer." },
+        { id: "analyst", title: "Algorithm Analyst", desc: "Compare Dijkstra, BFS, and A* inside Algorithm Arena." },
+        { id: "whatif", title: "What-If Scientist", desc: "Perturb edge weights to observe side-by-side route shifts." },
+        { id: "architect", title: "Seed Architect", desc: "Generate a reproducible seeded graph topology." },
+        { id: "observatory", title: "Speed Theorist", desc: "Measure empirical scaling in Mathematical Observatory." },
+        { id: "beyond", title: "Beyond Navigator", desc: "Experiment with neural, electrical, chemical, or ecological graphs." }
+      ];
+      let unlockedAch = new Set();
+      try {
+        const rawAch = JSON.parse(localStorage.getItem(ACH_STORAGE_KEY) || "[]");
+        if (Array.isArray(rawAch)) unlockedAch = new Set(rawAch);
+      } catch (_) {}
+
+      function updateAchievementUI() {
+        const cntEl = document.getElementById("hdr-ach-count");
+        if (cntEl) cntEl.textContent = `${unlockedAch.size}/${ACHIEVEMENTS.length}`;
+        const grid = document.getElementById("ach-grid");
+        if (!grid) return;
+        grid.innerHTML = ACHIEVEMENTS.map((a) => {
+          const ok = unlockedAch.has(a.id);
+          return `
+            <div class="ach-card ${ok ? "unlocked" : ""}">
+              <div class="row" style="justify-content:space-between;margin-bottom:0.35rem;">
+                <strong>${escapeHtml(a.title)}</strong>
+                <span class="badge ${ok ? "badge-green" : "badge-slate"}">${ok ? "Unlocked" : "Locked"}</span>
+              </div>
+              <div style="font-size:0.8rem;color:var(--text-secondary);">${escapeHtml(a.desc)}</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function unlockAchievement(id) {
+        const item = ACHIEVEMENTS.find((a) => a.id === id);
+        if (!item || unlockedAch.has(id)) return;
+        unlockedAch.add(id);
+        try { localStorage.setItem(ACH_STORAGE_KEY, JSON.stringify([...unlockedAch])); } catch (_) {}
+        updateAchievementUI();
+        showToast(`Achievement Unlocked: ${item.title}!`, "success");
+      }
+
+      const achModal = document.getElementById("achievements-modal");
+      document.getElementById("btn-achievements")?.addEventListener("click", () => {
+        updateAchievementUI();
+        achModal.hidden = false;
+      });
+      document.getElementById("ach-btn-close")?.addEventListener("click", () => { achModal.hidden = true; });
+      achModal?.addEventListener("click", (e) => { if (e.target === achModal) achModal.hidden = true; });
+      updateAchievementUI();
+
+      // Track Visualizer completion for Pathfinder badge
+      const vizObserverTarget = document.getElementById("viz-result-badge");
+      if (vizObserverTarget) {
+        new MutationObserver(() => {
+          if ((vizObserverTarget.textContent || "").includes("Optimal Cost:") && activeTab === "visualizer") {
+            unlockAchievement("pathfinder");
+          }
+        }).observe(vizObserverTarget, { childList: true, characterData: true, subtree: true });
+      }
+
+      // --- D. Interactive Mathematical Glossary ---
+      const GLOSSARY_TERMS = [
+        {
+          id: "vertex",
+          term: "Vertex (Node) v \u2208 V",
+          def: "A fundamental discrete state, location, substation, metabolite, or brain region inside a graph G = (V, E).",
+          example: "In the default ROUTEX graph, A is the source vertex and G is the destination vertex."
+        },
+        {
+          id: "edge",
+          term: "Edge e = (u, v) \u2208 E",
+          def: "A connection linking two vertices. In undirected graphs {u, v} permits two-way traversal; in digraphs (u, v) is one-way.",
+          example: "Edge C \u2014 B has weight 1, providing a low-cost bridge between vertices C and B."
+        },
+        {
+          id: "weight",
+          term: "Edge Weight w(u, v)",
+          def: "A numerical scalar cost assigned to traversing an edge \u2014 representing travel time, electrical resistance (\u03A9), latency (ms), or activation energy.",
+          example: "Dijkstra requires w(e) \u2265 0 so path costs never decrease when adding edges."
+        },
+        {
+          id: "relaxation",
+          term: "Edge Relaxation",
+          def: "Comparing tentative distance d[v] against d[u] + w(u, v). If going through u is strictly cheaper, d[v] is updated downward.",
+          example: "d[B] starts at 4 via A\u2192B, then relaxes to 3 via A\u2192C\u2192B because 2 + 1 < 4."
+        },
+        {
+          id: "heap",
+          term: "Binary Min-Heap Priority Queue",
+          def: "A complete binary tree maintaining the minimum tentative-distance vertex at index 0 for O(log V) extraction and key updates.",
+          example: "Replaces an O(V) linear scan per step, speeding up sparse graphs dramatically."
+        },
+        {
+          id: "complexity",
+          term: "Asymptotic Time Complexity",
+          def: "Describes how operation count grows with |V| and |E|. Heap Dijkstra runs in O((V + E) log V), whereas Array Dijkstra takes O(V\u00B2).",
+          example: "Measure both slopes interactively in the Mathematical Observatory tab."
+        },
+        {
+          id: "heuristic",
+          term: "Admissible Heuristic h(n)",
+          def: "A lower-bound estimate from node n to destination t satisfying h(n) \u2264 true shortest cost d*(n, t).",
+          example: "Straight-line Euclidean distance never overestimates real road travel, letting A* prune off-axis branches."
+        },
+        {
+          id: "spt",
+          term: "Shortest-Path Tree (SPT)",
+          def: "A spanning tree rooted at source s containing optimal paths to every reachable vertex in the graph.",
+          example: "Enable 'Run to completion (Full SPT)' in Algorithm Visualizer to inspect the full tree."
+        },
+        {
+          id: "negcycle",
+          term: "Negative-Weight Failure",
+          def: "When w(e) < 0, finalizing the smallest tentative node greedily can lock in a suboptimal cost before a negative shortcut arrives.",
+          example: "Test A\u2192B (4), A\u2192C (5), C\u2192B (-3) live in Mathematical Theory."
+        }
+      ];
+
+      const glossaryModal = document.getElementById("glossary-modal");
+      const glossaryDetail = document.getElementById("glossary-detail");
+      const glossaryGrid = document.getElementById("glossary-grid");
+      const glossarySearch = document.getElementById("glossary-search");
+      let selectedGlossaryId = "relaxation";
+
+      function renderGlossaryList(filter = "") {
+        const q = filter.trim().toLowerCase();
+        const items = GLOSSARY_TERMS.filter((g) => !q || g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q));
+        const active = GLOSSARY_TERMS.find((g) => g.id === selectedGlossaryId) || items[0];
+        if (active) {
+          glossaryDetail.innerHTML = `<strong>${escapeHtml(active.term)}:</strong> ${escapeHtml(active.def)}<br/><span style="color:var(--text-secondary);font-size:0.84rem;"><em>Example:</em> ${escapeHtml(active.example)}</span>`;
+        }
+        glossaryGrid.innerHTML = items.map((g) => `
+          <button type="button" class="glossary-card ${g.id === selectedGlossaryId ? "is-selected" : ""}" data-g-id="${g.id}">
+            <strong style="display:block;margin-bottom:0.2rem;color:var(--cyan);font-size:0.86rem;">${escapeHtml(g.term)}</strong>
+            <span style="font-size:0.78rem;color:var(--text-secondary);line-height:1.4;display:block;">${escapeHtml(g.def.slice(0, 88))}&hellip;</span>
+          </button>
+        `).join("");
+      }
+
+      function openGlossary(termId = "relaxation") {
+        if (termId) selectedGlossaryId = termId;
+        renderGlossaryList(glossarySearch?.value || "");
+        glossaryModal.hidden = false;
+      }
+
+      glossaryGrid?.addEventListener("click", (e) => {
+        const card = e.target.closest("[data-g-id]");
+        if (!card) return;
+        selectedGlossaryId = card.getAttribute("data-g-id");
+        renderGlossaryList(glossarySearch?.value || "");
+      });
+      glossarySearch?.addEventListener("input", () => renderGlossaryList(glossarySearch.value));
+      document.getElementById("btn-glossary")?.addEventListener("click", () => openGlossary(selectedGlossaryId));
+      document.getElementById("glossary-btn-close")?.addEventListener("click", () => { glossaryModal.hidden = true; });
+      glossaryModal?.addEventListener("click", (e) => { if (e.target === glossaryModal) glossaryModal.hidden = true; });
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest(".glossary-term");
+        if (!btn) return;
+        openGlossary(btn.getAttribute("data-glossary") || "relaxation");
+      });
+
+      // --- E. Undo / Redo + Keyboard Shortcuts + Export Graph PNG / SVG + Seed Code ---
+      function updateUndoRedoButtons() {
+        const uBtn = document.getElementById("gl-btn-undo");
+        const rBtn = document.getElementById("gl-btn-redo");
+        if (uBtn) uBtn.disabled = !graph.canUndo();
+        if (rBtn) rBtn.disabled = !graph.canRedo();
+      }
+      updateUndoRedoButtons();
+
+      document.getElementById("gl-btn-undo")?.addEventListener("click", () => {
+        if (graph.undo()) showToast("Reverted last graph modification.", "info");
+      });
+      document.getElementById("gl-btn-redo")?.addEventListener("click", () => {
+        if (graph.redo()) showToast("Restored graph modification.", "info");
+      });
+
+      window.addEventListener("keydown", (evt) => {
+        if ((evt.ctrlKey || evt.metaKey) && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
+          if (evt.key.toLowerCase() === "z" && !evt.shiftKey) {
+            evt.preventDefault();
+            if (graph.undo()) showToast("Undo (Ctrl+Z)", "info");
+          } else if (evt.key.toLowerCase() === "y" || (evt.key.toLowerCase() === "z" && evt.shiftKey)) {
+            evt.preventDefault();
+            if (graph.redo()) showToast("Redo (Ctrl+Y)", "info");
+          }
+        }
+      });
+
+      document.getElementById("gl-btn-rand-seed")?.addEventListener("click", () => {
+        const seedEl = document.getElementById("gl-rand-seed");
+        const nextSeed = 1000 + Math.floor(Math.random() * 89999);
+        if (seedEl) seedEl.value = String(nextSeed);
+        document.getElementById("gl-btn-random")?.click();
+      });
+
+      document.getElementById("gl-btn-load-seedcode")?.addEventListener("click", () => {
+        const raw = (document.getElementById("gl-seed-code")?.value || "").trim().toUpperCase();
+        const m = raw.match(/S(\d+)-V(\d+)-D(\d+)(?:-W(\d+)\.\.(\d+))?/);
+        if (!m) {
+          showToast("Seed Code format: RX-S2026-V8-D40-W1..18", "error");
+          return;
+        }
+        const [, s, n, d, w1, w2] = m;
+        document.getElementById("gl-rand-seed").value = s;
+        document.getElementById("gl-rand-n").value = n;
+        document.getElementById("gl-rand-density").value = d;
+        if (w1 && document.getElementById("gl-rand-wmin")) document.getElementById("gl-rand-wmin").value = w1;
+        if (w2 && document.getElementById("gl-rand-wmax")) document.getElementById("gl-rand-wmax").value = w2;
+        graph.generateRandom(n, d, s, w1 || 1, w2 || 18);
+        unlockAchievement("architect");
+        showToast(`Loaded exact seeded experiment ${raw}.`, "success");
+      });
+
+      function buildStandaloneGraphSvg() {
+        const srcSvg = document.getElementById("svg-graph-lab");
+        const isLight = document.documentElement.dataset.theme === "light";
+        const bg = isLight ? "#fbf9f4" : "#09101d";
+        const textCol = isLight ? "#0f172a" : "#f8fafc";
+        const clone = srcSvg.cloneNode(true);
+        const bgRect = svgEl("rect", { x: 0, y: 0, width: 800, height: 460, fill: bg });
+        const footer = svgEl("text", {
+          x: 16, y: 446, fill: isLight ? "#475569" : "#94a3b8",
+          "font-family": "ui-monospace, monospace", "font-size": "11"
+        }, `ROUTEX Laboratory | |V|=${graph.nodes.length} |E|=${graph.edges.length}`);
+        const header = svgEl("text", {
+          x: 16, y: 24, fill: textCol,
+          "font-family": "system-ui, sans-serif", "font-size": "13", "font-weight": "700"
+        }, "ROUTEX Weighted Network Export");
+        clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        clone.insertBefore(bgRect, clone.firstChild);
+        clone.appendChild(header);
+        clone.appendChild(footer);
+        return new XMLSerializer().serializeToString(clone);
+      }
+
+      document.getElementById("gl-btn-export-svg")?.addEventListener("click", () => {
+        const xml = buildStandaloneGraphSvg();
+        downloadBlob("routex-graph.svg", xml, "image/svg+xml;charset=utf-8");
+        showToast("Downloaded vector SVG image (routex-graph.svg).", "success");
+      });
+
+      document.getElementById("gl-btn-export-png")?.addEventListener("click", () => {
+        const xml = buildStandaloneGraphSvg();
+        const blob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = 1600;
+          canvas.height = 920;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, 1600, 920);
+          URL.revokeObjectURL(url);
+          canvas.toBlob((pngBlob) => {
+            if (!pngBlob) {
+              showToast("PNG export fallback: downloaded SVG instead.", "info");
+              downloadBlob("routex-graph.svg", xml, "image/svg+xml;charset=utf-8");
+              return;
+            }
+            const pngUrl = URL.createObjectURL(pngBlob);
+            const a = document.createElement("a");
+            a.href = pngUrl;
+            a.download = "routex-graph.png";
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(pngUrl), 500);
+            showToast("Downloaded high-res PNG image (routex-graph.png).", "success");
+          }, "image/png");
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          downloadBlob("routex-graph.svg", xml, "image/svg+xml;charset=utf-8");
+          showToast("Downloaded SVG image.", "info");
+        };
+        img.src = url;
+      });
+
+      // --- F. Live Path Cost Calculator & Custom Route Stepper ---
+      let customPathIds = [];
+
+      function renderPathCalculator() {
+        const optBadge = document.getElementById("gl-calc-optimal-badge");
+        const optChain = document.getElementById("gl-calc-optimal-chain");
+        const cBadge = document.getElementById("gl-custom-sum-badge");
+        const cChain = document.getElementById("gl-custom-path-chain");
+        const cNeighbors = document.getElementById("gl-custom-neighbors");
+        if (!optBadge || !optChain) return;
+
+        const dRes = dijkstraWithTrace(graph, graph.sourceId, graph.targetId);
+        if (!dRes.valid || dRes.distance === Infinity) {
+          optBadge.className = "badge badge-amber";
+          optBadge.textContent = dRes.valid ? "No Optimal Path" : "Negative Weights Present";
+          optChain.innerHTML = `<span style="color:var(--text-muted);font-size:0.84rem;">Ensure weights are non-negative and destination is reachable.</span>`;
+        } else {
+          optBadge.className = "badge badge-green";
+          optBadge.textContent = `Optimal Sum = ${fmtNum(dRes.distance)}`;
+          renderPathSumPills(optChain, graph, dRes.path, dRes.distance);
+        }
+
+        // Validate or reset custom path start
+        if (!customPathIds.length || !graph.getNode(customPathIds[0]) || customPathIds[0] !== graph.sourceId) {
+          customPathIds = graph.sourceId ? [graph.sourceId] : [];
+        }
+        const adj = graph.buildAdjacencyList();
+        let customCost = 0;
+        let validChain = [];
+        if (customPathIds.length) {
+          validChain = [customPathIds[0]];
+          for (let i = 0; i < customPathIds.length - 1; i++) {
+            const link = (adj.get(customPathIds[i]) || []).find((a) => a.to === customPathIds[i + 1]);
+            if (!link) break;
+            customCost += link.weight;
+            validChain.push(customPathIds[i + 1]);
+          }
+          customPathIds = validChain;
+        }
+
+        const reachedDest = customPathIds.length && customPathIds[customPathIds.length - 1] === graph.targetId;
+        if (reachedDest && dRes.valid && Number.isFinite(dRes.distance)) {
+          const diff = customCost - dRes.distance;
+          cBadge.className = Math.abs(diff) < 1e-6 ? "badge badge-green" : "badge badge-amber";
+          cBadge.textContent = Math.abs(diff) < 1e-6
+            ? `Matches Optimal! (${fmtNum(customCost)})`
+            : `Your Sum: ${fmtNum(customCost)} (+${fmtNum(diff)} above optimal)`;
+        } else {
+          cBadge.className = "badge badge-slate";
+          cBadge.textContent = `Running Sum: ${fmtNum(customCost)}`;
+        }
+
+        if (customPathIds.length) {
+          renderPathSumPills(cChain, graph, customPathIds, customCost);
+          const tip = customPathIds[customPathIds.length - 1];
+          const nbs = adj.get(tip) || [];
+          cNeighbors.innerHTML = nbs.length
+            ? nbs.map((nb) => {
+                const lbl = graph.getNode(nb.to)?.label || nb.to;
+                const isTarget = nb.to === graph.targetId;
+                return `<button type="button" class="btn btn-sm ${isTarget ? "btn-green" : ""}" data-next-node="${escapeHtml(nb.to)}">&rarr; ${escapeHtml(lbl)} (+${fmtNum(nb.weight)})</button>`;
+              }).join("")
+            : `<span style="font-size:0.8rem;color:var(--text-muted);">No outgoing edges from ${escapeHtml(tip)}.</span>`;
+        } else {
+          cChain.innerHTML = "";
+          cNeighbors.innerHTML = "";
+        }
+      }
+
+      document.getElementById("gl-custom-neighbors")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-next-node]");
+        if (!btn) return;
+        customPathIds.push(btn.getAttribute("data-next-node"));
+        renderPathCalculator();
+      });
+      document.getElementById("gl-btn-custom-reset")?.addEventListener("click", () => {
+        customPathIds = graph.sourceId ? [graph.sourceId] : [];
+        renderPathCalculator();
+      });
+      renderPathCalculator();
+
+      // --- G. Mathematical Observatory 2D Complexity Matrix (|V| x |E|) ---
+      document.getElementById("obs-btn-sweep")?.addEventListener("click", async () => {
+        const btn = document.getElementById("obs-btn-sweep");
+        const badge = document.getElementById("obs-sweep-badge");
+        const container = document.getElementById("obs-heatmap-container");
+        if (!btn || !container) return;
+
+        btn.disabled = true;
+        badge.className = "badge badge-amber";
+        badge.textContent = "Sweeping 16 Topologies...";
+
+        const vSizes = [20, 60, 120, 200];
+        const kDegrees = [
+          { key: "knn4", label: "Sparse (k=4)" },
+          { key: "6", label: "Medium (6E/V)" },
+          { key: "12", label: "Dense (12E/V)" },
+          { key: "24", label: "Very Dense (24E/V)" }
+        ];
+        const seedBase = Number(document.getElementById("perf-seed")?.value || 4242);
+
+        const cells = [];
+        let maxHeapMs = 0;
+        try {
+          for (const n of vSizes) {
+            badge.textContent = `Sweeping |V|=${n}...`;
+            await yieldUI();
+            const rowCells = [];
+            for (let ki = 0; ki < kDegrees.length; ki++) {
+              const deg = kDegrees[ki];
+              const g = generateBenchmarkGraph(n, deg.key, "spatial", mulberry32(seedBase + n * 13 + ki * 7));
+              const heapTimes = [];
+              const arrTimes = [];
+              for (let t = 0; t < 2; t++) {
+                heapTimes.push(timeIt(benchDijkstraHeap, g, true).ms);
+                arrTimes.push(timeIt(benchDijkstraArray, g, true).ms);
+              }
+              const hMs = median(heapTimes);
+              const aMs = median(arrTimes);
+              if (hMs > maxHeapMs) maxHeapMs = hMs;
+              rowCells.push({ n, E: g.edgeCount, hMs, aMs, ratio: aMs / Math.max(0.0005, hMs) });
+            }
+            cells.push({ n, rowCells });
+          }
+
+          let html = `<div class="obs-cell" style="font-weight:700;color:var(--text-secondary);">|V| / Degree</div>`;
+          for (const d of kDegrees) {
+            html += `<div class="obs-cell" style="font-weight:700;color:var(--cyan);">${escapeHtml(d.label)}</div>`;
+          }
+          for (const row of cells) {
+            html += `<div class="obs-cell" style="font-weight:700;">|V| = ${row.n}</div>`;
+            for (const c of row.rowCells) {
+              const norm = Math.min(1, c.hMs / Math.max(0.01, maxHeapMs));
+              const alpha = (0.1 + norm * 0.42).toFixed(2);
+              const faster = c.hMs <= c.aMs ? `Heap ${c.ratio.toFixed(1)}x faster` : `Array wins dense`;
+              html += `
+                <div class="obs-cell" style="background:rgba(34,211,238,${alpha});">
+                  <div style="font-weight:700;color:var(--text-primary);">${c.hMs.toFixed(3)} ms</div>
+                  <div style="font-size:0.68rem;color:var(--text-secondary);">Array: ${c.aMs.toFixed(3)}ms</div>
+                  <div style="font-size:0.66rem;color:var(--green);">|E|=${c.E} &middot; ${faster}</div>
+                </div>
+              `;
+            }
+          }
+          container.innerHTML = html;
+          badge.className = "badge badge-green";
+          badge.textContent = "16 Topologies Measured";
+          unlockAchievement("observatory");
+          showToast("Completed |V| \u00D7 |E| 2D complexity matrix measurement.", "success");
+        } catch (err) {
+          badge.className = "badge badge-red";
+          badge.textContent = `Error: ${err?.message || err}`;
+          showToast(`Observatory sweep failed: ${err?.message || err}`, "error");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // --- H. What If? Laboratory (Side-by-Side Old vs New Comparison) ---
+      let wiBaselineModel = null;
+      let wiModifiedModel = null;
+
+      function captureWhatIfBaseline() {
+        const snap = graph.toJSON();
+        wiBaselineModel = buildSubGraphModel(snap);
+        wiModifiedModel = buildSubGraphModel(snap);
+        renderWhatIfLab(true);
+      }
+
+      function renderWhatIfLab(rebuildSliders = false) {
+        if (!wiBaselineModel || !wiModifiedModel) {
+          const snap = graph.toJSON();
+          wiBaselineModel = buildSubGraphModel(snap);
+          wiModifiedModel = buildSubGraphModel(snap);
+          rebuildSliders = true;
+        } else if (wiBaselineModel.nodes.length !== graph.nodes.length || wiBaselineModel.edges.length !== graph.edges.length) {
+          const snap = graph.toJSON();
+          wiBaselineModel = buildSubGraphModel(snap);
+          wiModifiedModel = buildSubGraphModel(snap);
+          rebuildSliders = true;
+        }
+
+        const oldSvg = document.getElementById("svg-whatif-old");
+        const newSvg = document.getElementById("svg-whatif-new");
+        if (!oldSvg || !newSvg) return;
+
+        const baseRes = dijkstraWithTrace(wiBaselineModel, wiBaselineModel.sourceId, wiBaselineModel.targetId);
+        const modRes = dijkstraWithTrace(wiModifiedModel, wiModifiedModel.sourceId, wiModifiedModel.targetId);
+
+        renderGraphToSvg(oldSvg, wiBaselineModel, {
+          compact: true,
+          optimalNodes: new Set(baseRes.path || []),
+          optimalEdges: new Set(baseRes.pathEdgeIds || [])
+        });
+        renderGraphToSvg(newSvg, wiModifiedModel, {
+          compact: true,
+          optimalNodes: new Set(modRes.path || []),
+          optimalEdges: new Set(modRes.pathEdgeIds || [])
+        });
+
+        const oldBadge = document.getElementById("wi-old-badge");
+        const newBadge = document.getElementById("wi-new-badge");
+        oldBadge.textContent = baseRes.valid ? `Cost: ${fmtNum(baseRes.distance)}` : "Invalid";
+        newBadge.textContent = modRes.valid ? `Cost: ${fmtNum(modRes.distance)}` : "Invalid";
+
+        renderPathSumPills(document.getElementById("wi-old-chain"), wiBaselineModel, baseRes.path, baseRes.distance);
+        renderPathSumPills(document.getElementById("wi-new-chain"), wiModifiedModel, modRes.path, modRes.distance);
+
+        const changedIds = [];
+        wiModifiedModel.edges.forEach((e, idx) => {
+          const bEdge = wiBaselineModel.edges[idx];
+          if (bEdge && bEdge.weight !== e.weight) changedIds.push(e.id);
+        });
+        document.getElementById("wi-changed-count").textContent = `${changedIds.length} changed`;
+
+        const banner = document.getElementById("wi-diff-banner");
+        const oldSeq = (baseRes.path || []).join("->");
+        const newSeq = (modRes.path || []).join("->");
+        if (changedIds.length === 0) {
+          banner.className = "callout";
+          banner.innerHTML = `<strong>Baseline Locked:</strong> Old and New graphs match (Optimal Cost: <code>${fmtNum(baseRes.distance)}</code>). Drag any edge slider or click a disturbance preset to test sensitivity!`;
+        } else if (oldSeq !== newSeq) {
+          const delta = modRes.distance - baseRes.distance;
+          banner.className = "callout amber";
+          banner.innerHTML = `<strong>Path Rerouted!</strong> Modified edge weights triggered a structural detour (${escapeHtml(baseRes.path.join(" \u2192 "))} at Cost ${fmtNum(baseRes.distance)} <strong>&rArr;</strong> ${escapeHtml(modRes.path.join(" \u2192 "))} at Cost ${fmtNum(modRes.distance)}, delta ${delta >= 0 ? "+" : ""}${fmtNum(delta)}).`;
+          unlockAchievement("whatif");
+        } else {
+          const delta = modRes.distance - baseRes.distance;
+          banner.className = "callout green";
+          banner.innerHTML = `<strong>Route Invariant Under Perturbation:</strong> Despite ${changedIds.length} modified weight${changedIds.length === 1 ? "" : "s"}, optimal path remained <code>${escapeHtml(modRes.path.join(" \u2192 "))}</code> (Cost delta: ${delta >= 0 ? "+" : ""}${fmtNum(delta)}).`;
+          unlockAchievement("whatif");
+        }
+
+        if (rebuildSliders) {
+          const list = document.getElementById("wi-edge-sliders");
+          list.innerHTML = wiModifiedModel.edges.map((e, idx) => {
+            const uL = wiModifiedModel.getNode(e.u)?.label || e.u;
+            const vL = wiModifiedModel.getNode(e.v)?.label || e.v;
+            const maxRange = Math.max(30, Math.ceil(Math.abs(e.weight) * 3));
+            const isChg = wiBaselineModel.edges[idx] && wiBaselineModel.edges[idx].weight !== e.weight;
+            return `
+              <div class="whatif-slider-row ${isChg ? "changed" : ""}" data-wi-idx="${idx}">
+                <span class="mono" style="font-size:0.82rem;font-weight:700;">${escapeHtml(uL)}&ndash;${escapeHtml(vL)}</span>
+                <input type="range" min="1" max="${maxRange}" step="1" value="${Math.max(1, e.weight)}" data-wi-slider="${idx}" />
+                <span class="mono" style="font-size:0.82rem;min-width:46px;text-align:right;" id="wi-val-${idx}">w=${fmtNum(e.weight)}</span>
+              </div>
+            `;
+          }).join("");
+        } else {
+          wiModifiedModel.edges.forEach((e, idx) => {
+            const row = document.querySelector(`[data-wi-idx="${idx}"]`);
+            const valEl = document.getElementById(`wi-val-${idx}`);
+            const sl = document.querySelector(`[data-wi-slider="${idx}"]`);
+            const isChg = wiBaselineModel.edges[idx] && wiBaselineModel.edges[idx].weight !== e.weight;
+            if (row) row.classList.toggle("changed", Boolean(isChg));
+            if (valEl) valEl.textContent = `w=${fmtNum(e.weight)}`;
+            if (sl) sl.value = String(e.weight);
+          });
+        }
+      }
+
+      document.getElementById("wi-edge-sliders")?.addEventListener("input", (e) => {
+        const idxStr = e.target.getAttribute("data-wi-slider");
+        if (idxStr === null) return;
+        const idx = Number(idxStr);
+        if (wiModifiedModel?.edges[idx]) {
+          wiModifiedModel.edges[idx].weight = Number(e.target.value);
+          renderWhatIfLab(false);
+        }
+      });
+
+      document.getElementById("wi-btn-capture")?.addEventListener("click", () => {
+        captureWhatIfBaseline();
+        showToast("Captured fresh baseline from current Graph Lab.", "info");
+      });
+
+      document.getElementById("wi-btn-reset")?.addEventListener("click", () => {
+        if (!wiBaselineModel) return;
+        wiModifiedModel = buildSubGraphModel(wiBaselineModel.toJSON());
+        renderWhatIfLab(true);
+        showToast("Reverted What-If weights to baseline.", "info");
+      });
+
+      document.getElementById("wi-btn-apply")?.addEventListener("click", () => {
+        if (!wiModifiedModel) return;
+        const res = graph.fromJSON(wiModifiedModel.toJSON());
+        if (res.ok) {
+          wiBaselineModel = buildSubGraphModel(wiModifiedModel.toJSON());
+          renderWhatIfLab(true);
+          showToast("Applied What-If weights to main ROUTEX Graph Lab.", "success");
+        }
+      });
+
+      document.getElementById("wi-preset-congestion")?.addEventListener("click", () => {
+        if (!wiModifiedModel) captureWhatIfBaseline();
+        const baseRes = dijkstraWithTrace(wiModifiedModel, wiModifiedModel.sourceId, wiModifiedModel.targetId);
+        const eSet = new Set(baseRes.pathEdgeIds || []);
+        wiModifiedModel.edges.forEach((e) => { if (eSet.has(e.id)) e.weight += 5; });
+        renderWhatIfLab(false);
+      });
+
+      document.getElementById("wi-preset-closure")?.addEventListener("click", () => {
+        if (!wiModifiedModel) captureWhatIfBaseline();
+        const baseRes = dijkstraWithTrace(wiModifiedModel, wiModifiedModel.sourceId, wiModifiedModel.targetId);
+        const firstId = baseRes.pathEdgeIds?.[0];
+        const edge = wiModifiedModel.edges.find((e) => e.id === firstId);
+        if (edge) edge.weight = Math.max(25, edge.weight * 4);
+        renderWhatIfLab(false);
+      });
+
+      // --- I. Research Playground (Real-World Scenarios) ---
+      const RESEARCH_SCENARIOS = {
+        ambulance: {
+          title: "Urban Ambulance Dispatch (Travel Time in Minutes)",
+          desc: "Hospital dispatch assigns live minute weights along city arteries. Notice how BFS counts intersections while Dijkstra finds the quickest life-saving route.",
+          unit: "min",
+          directed: false,
+          sourceId: "Hosp",
+          targetId: "ERScene",
+          nodes: [
+            { id: "Hosp", label: "Hosp", x: 90, y: 230 },
+            { id: "Main", label: "Main", x: 250, y: 115 },
+            { id: "Ring", label: "Ring", x: 260, y: 345 },
+            { id: "Bridge", label: "Bridge", x: 455, y: 120 },
+            { id: "Tunnel", label: "Tunnel", x: 455, y: 340 },
+            { id: "ERScene", label: "Site", x: 685, y: 230 }
+          ],
+          edges: [
+            { id: "r1", u: "Hosp", v: "Main", weight: 4, note: "City Avenue" },
+            { id: "r2", u: "Hosp", v: "Ring", weight: 2, note: "South Ring" },
+            { id: "r3", u: "Ring", v: "Main", weight: 1, note: "Overpass" },
+            { id: "r4", u: "Main", v: "Bridge", weight: 8, note: "Central Bridge" },
+            { id: "r5", u: "Ring", v: "Tunnel", weight: 5, note: "Metro Tunnel" },
+            { id: "r6", u: "Bridge", v: "Tunnel", weight: 2, note: "River Cross" },
+            { id: "r7", u: "Bridge", v: "ERScene", weight: 6, note: "North Arterial" },
+            { id: "r8", u: "Tunnel", v: "ERScene", weight: 3, note: "Express Spur" }
+          ]
+        },
+        ospf: {
+          title: "Internet OSPF Fiber Backbone (Packet Latency in ms)",
+          desc: "Routers propagate link-state updates carrying optical latency weights (ms). Adjust transatlantic or IXP congestion and watch packet trees adapt.",
+          unit: "ms",
+          directed: false,
+          sourceId: "NYC",
+          targetId: "TYO",
+          nodes: [
+            { id: "NYC", label: "NYC", x: 85, y: 220 },
+            { id: "LON", label: "LON", x: 265, y: 105 },
+            { id: "SFO", label: "SFO", x: 265, y: 350 },
+            { id: "FRA", label: "FRA", x: 470, y: 110 },
+            { id: "SIN", label: "SIN", x: 480, y: 345 },
+            { id: "TYO", label: "TYO", x: 695, y: 225 }
+          ],
+          edges: [
+            { id: "o1", u: "NYC", v: "LON", weight: 34, note: "Atlantic Cable" },
+            { id: "o2", u: "NYC", v: "SFO", weight: 28, note: "US Fiber" },
+            { id: "o3", u: "LON", v: "FRA", weight: 8, note: "EU Trunk" },
+            { id: "o4", u: "SFO", v: "TYO", weight: 55, note: "Pacific Direct" },
+            { id: "o5", u: "FRA", v: "SIN", weight: 46, note: "SEA-ME Link" },
+            { id: "o6", u: "SFO", v: "SIN", weight: 42, note: "Trans-Pacific South" },
+            { id: "o7", u: "SIN", v: "TYO", weight: 18, note: "East Asia Loop" },
+            { id: "o8", u: "FRA", v: "TYO", weight: 64, note: "Polar Corridor" }
+          ]
+        },
+        logistics: {
+          title: "Freight Supply Chain (Transport Cost Index)",
+          desc: "Minimize total freight tariff and fuel cost across sea ports, dry hubs, and electrified rail lines from Factory to Port Market.",
+          unit: "$k",
+          directed: false,
+          sourceId: "Plant",
+          targetId: "Market",
+          nodes: [
+            { id: "Plant", label: "Plant", x: 85, y: 230 },
+            { id: "PortA", label: "PortA", x: 260, y: 110 },
+            { id: "RailB", label: "RailB", x: 260, y: 350 },
+            { id: "HubC", label: "HubC", x: 475, y: 115 },
+            { id: "Depot", label: "Depot", x: 475, y: 345 },
+            { id: "Market", label: "Market", x: 695, y: 230 }
+          ],
+          edges: [
+            { id: "l1", u: "Plant", v: "PortA", weight: 12, note: "Coastal Barge" },
+            { id: "l2", u: "Plant", v: "RailB", weight: 7, note: "Electric Freight" },
+            { id: "l3", u: "RailB", v: "PortA", weight: 4, note: "Shuttle Link" },
+            { id: "l4", u: "PortA", v: "HubC", weight: 19, note: "Container Ship" },
+            { id: "l5", u: "RailB", v: "Depot", weight: 11, note: "Inland Rail" },
+            { id: "l6", u: "HubC", v: "Depot", weight: 5, note: "Intermodal Yard" },
+            { id: "l7", u: "HubC", v: "Market", weight: 9, note: "Express Truck" },
+            { id: "l8", u: "Depot", v: "Market", weight: 8, note: "Local Distribution" }
+          ]
+        },
+        rescue: {
+          title: "Alpine Search & Rescue (Terrain Risk & Energy Index)",
+          desc: "Model avalanche risk, slope steepness, and wind penalty across mountain ridges between Base Camp and Summit Shelter.",
+          unit: "pts",
+          directed: false,
+          sourceId: "Camp",
+          targetId: "Peak",
+          nodes: [
+            { id: "Camp", label: "Camp", x: 85, y: 245 },
+            { id: "Valley", label: "Valley", x: 255, y: 365 },
+            { id: "Ridge", label: "Ridge", x: 265, y: 115 },
+            { id: "Glac", label: "Glac", x: 470, y: 235 },
+            { id: "Col", label: "Col", x: 495, y: 95 },
+            { id: "Peak", label: "Peak", x: 695, y: 190 }
+          ],
+          edges: [
+            { id: "a1", u: "Camp", v: "Ridge", weight: 9, note: "North Ridge" },
+            { id: "a2", u: "Camp", v: "Valley", weight: 3, note: "Moraine Trail" },
+            { id: "a3", u: "Valley", v: "Glac", weight: 6, note: "Glacier Shelf" },
+            { id: "a4", u: "Ridge", v: "Col", weight: 8, note: "Windy Crest" },
+            { id: "a5", u: "Ridge", v: "Glac", weight: 4, note: "Fixed Rope" },
+            { id: "a6", u: "Glac", v: "Col", weight: 5, note: "Ice Gully" },
+            { id: "a7", u: "Col", v: "Peak", weight: 4, note: "FinalTraverse" },
+            { id: "a8", u: "Glac", v: "Peak", weight: 14, note: "Steep Face" }
+          ]
+        }
+      };
+
+      let activeRpKey = "ambulance";
+      let rpModel = buildSubGraphModel(RESEARCH_SCENARIOS[activeRpKey]);
+
+      function renderResearchPlayground(rebuildControls = true) {
+        const svg = document.getElementById("svg-research");
+        if (!svg) return;
+        const spec = RESEARCH_SCENARIOS[activeRpKey];
+        document.getElementById("rp-scenario-desc").textContent = `${spec.title}: ${spec.desc}`;
+
+        const dRes = dijkstraWithTrace(rpModel, rpModel.sourceId, rpModel.targetId);
+        const bRes = bfsSearch(rpModel, rpModel.sourceId, rpModel.targetId);
+
+        renderGraphToSvg(svg, rpModel, {
+          compact: true,
+          optimalNodes: new Set(dRes.path || []),
+          optimalEdges: new Set(dRes.pathEdgeIds || [])
+        });
+
+        document.getElementById("rp-summary-text").textContent = dRes.valid && Number.isFinite(dRes.distance)
+          ? `Dijkstra: ${dRes.path.join("\u2192")} (${fmtNum(dRes.distance)} ${spec.unit})`
+          : "Unreachable";
+
+        // Detect lowest-margin sensitivity bottleneck along optimal path
+        let bottleneckMsg = "Edit weights below to observe how optimal cost compares to unweighted BFS.";
+        if (dRes.valid && Number.isFinite(dRes.distance)) {
+          const baseSeq = dRes.path.join("->");
+          let minIncrease = Infinity;
+          let critEdge = null;
+          for (const eid of dRes.pathEdgeIds || []) {
+            const e = rpModel.getEdge(eid);
+            if (!e) continue;
+            const orig = e.weight;
+            e.weight = orig + 200;
+            const altRes = dijkstraWithTrace(rpModel, rpModel.sourceId, rpModel.targetId);
+            e.weight = orig;
+            if (altRes.valid && altRes.path.join("->") !== baseSeq && Number.isFinite(altRes.distance)) {
+              const margin = altRes.distance - dRes.distance;
+              if (margin < minIncrease) {
+                minIncrease = margin;
+                critEdge = e;
+              }
+            }
+          }
+          const bfsInfo = bRes.valid ? `BFS picks ${bRes.path.join("\u2192")} costing ${fmtNum(bRes.weightedCost)} ${spec.unit}` : "";
+          bottleneckMsg = critEdge
+            ? `<strong>Sensitivity Finding:</strong> Optimal cost is <code>${fmtNum(dRes.distance)} ${spec.unit}</code> (${bfsInfo}). Increasing <strong>${escapeHtml(critEdge.u)}&ndash;${escapeHtml(critEdge.v)}</strong> by more than <code>+${fmtNum(minIncrease)} ${spec.unit}</code> forces an immediate detour!`
+            : `<strong>Optimal Dispatch:</strong> Cost <code>${fmtNum(dRes.distance)} ${spec.unit}</code> (${bfsInfo}).`;
+        }
+        document.getElementById("rp-bottleneck-callout").innerHTML = bottleneckMsg;
+
+        if (rebuildControls) {
+          document.getElementById("rp-edge-controls").innerHTML = rpModel.edges.map((e, idx) => `
+            <div class="whatif-slider-row">
+              <span class="mono" style="font-size:0.78rem;font-weight:700;">${escapeHtml(e.u)}&ndash;${escapeHtml(e.v)} <small style="color:var(--text-muted);font-weight:400;">(${escapeHtml(e.note)})</small></span>
+              <input type="range" min="1" max="${Math.max(30, e.weight * 3)}" value="${e.weight}" data-rp-idx="${idx}" />
+              <span class="mono" style="font-size:0.8rem;" id="rp-val-${idx}">${fmtNum(e.weight)} ${spec.unit}</span>
+            </div>
+          `).join("");
+        }
+      }
+
+      document.getElementById("rp-scenario-select")?.addEventListener("change", (e) => {
+        activeRpKey = e.target.value;
+        rpModel = buildSubGraphModel(RESEARCH_SCENARIOS[activeRpKey]);
+        renderResearchPlayground(true);
+      });
+
+      document.getElementById("rp-edge-controls")?.addEventListener("input", (e) => {
+        const idxStr = e.target.getAttribute("data-rp-idx");
+        if (idxStr === null) return;
+        const idx = Number(idxStr);
+        const w = Number(e.target.value);
+        rpModel.edges[idx].weight = w;
+        const lbl = document.getElementById(`rp-val-${idx}`);
+        if (lbl) lbl.textContent = `${fmtNum(w)} ${RESEARCH_SCENARIOS[activeRpKey].unit}`;
+        renderResearchPlayground(false);
+      });
+
+      document.getElementById("rp-btn-send-lab")?.addEventListener("click", () => {
+        const snap = rpModel.toJSON();
+        // Scale Research Playground cleanly for 800x460 if needed (already designed around 800x460!)
+        const res = graph.fromJSON(snap);
+        if (res.ok) {
+          switchTab("graph-lab");
+          showToast("Loaded scenario into Graph Lab!", "success");
+        }
+      });
+      renderResearchPlayground(true);
+
+      // --- J. Beyond Navigation (4 Interactive Cross-Disciplinary Micro-Labs) ---
+      let beyondInteractedDomains = new Set();
+
+      function createBeyondModels() {
+        return {
+          neural: buildSubGraphModel({
+            directed: true,
+            sourceId: "V1",
+            targetId: "M1",
+            nodes: [
+              { id: "V1", label: "V1", x: 75, y: 165 },
+              { id: "Thal", label: "Thal", x: 225, y: 80 },
+              { id: "Par", label: "Parietal", x: 235, y: 250 },
+              { id: "PFC", label: "PFC", x: 405, y: 80 },
+              { id: "Hip", label: "Hipp", x: 405, y: 250 },
+              { id: "M1", label: "M1", x: 560, y: 165 }
+            ],
+            edges: [
+              { id: "n1", u: "V1", v: "Thal", weight: 4 },
+              { id: "n2", u: "V1", v: "Par", weight: 3 },
+              { id: "n3", u: "Thal", v: "PFC", weight: 6 },
+              { id: "n4", u: "Par", v: "PFC", weight: 4 },
+              { id: "n5", u: "Par", v: "Hip", weight: 5 },
+              { id: "n6", u: "PFC", v: "M1", weight: 4 },
+              { id: "n7", u: "Hip", v: "M1", weight: 5 }
+            ]
+          }),
+          grid: buildSubGraphModel({
+            directed: false,
+            sourceId: "Solar",
+            targetId: "City",
+            nodes: [
+              { id: "Solar", label: "Solar", x: 75, y: 165 },
+              { id: "SubN", label: "SubN", x: 235, y: 78 },
+              { id: "SubE", label: "SubE", x: 240, y: 252 },
+              { id: "Xfrm", label: "Hub", x: 410, y: 165 },
+              { id: "HospG", label: "Hosp", x: 425, y: 68 },
+              { id: "City", label: "City", x: 565, y: 165 }
+            ],
+            edges: [
+              { id: "g1", u: "Solar", v: "SubN", weight: 3 },
+              { id: "g2", u: "Solar", v: "SubE", weight: 4 },
+              { id: "g3", u: "SubN", v: "HospG", weight: 2 },
+              { id: "g4", u: "SubN", v: "Xfrm", weight: 5 },
+              { id: "g5", u: "SubE", v: "Xfrm", weight: 4 },
+              { id: "g6", u: "HospG", v: "City", weight: 5 },
+              { id: "g7", u: "Xfrm", v: "City", weight: 3 }
+            ]
+          }),
+          chem: buildSubGraphModel({
+            directed: true,
+            sourceId: "Benz",
+            targetId: "Para",
+            nodes: [
+              { id: "Benz", label: "C6H6", x: 75, y: 165 },
+              { id: "Nitro", label: "NO2", x: 225, y: 78 },
+              { id: "Phen", label: "Phenol", x: 245, y: 252 },
+              { id: "Anil", label: "NH2", x: 410, y: 80 },
+              { id: "Acet", label: "AcNH", x: 420, y: 245 },
+              { id: "Para", label: "Target", x: 565, y: 165 }
+            ],
+            edges: [
+              { id: "c1", u: "Benz", v: "Nitro", weight: 22 },
+              { id: "c2", u: "Benz", v: "Phen", weight: 48 },
+              { id: "c3", u: "Nitro", v: "Anil", weight: 46 },
+              { id: "c4", u: "Phen", v: "Acet", weight: 19 },
+              { id: "c5", u: "Anil", v: "Para", weight: 16 },
+              { id: "c6", u: "Acet", v: "Para", weight: 18 }
+            ]
+          }),
+          eco: buildSubGraphModel({
+            directed: false,
+            sourceId: "Alp",
+            targetId: "Coast",
+            nodes: [
+              { id: "Alp", label: "Alpine", x: 75, y: 165 },
+              { id: "Hwy", label: "HwyX", x: 235, y: 80 },
+              { id: "Wet", label: "Wetlnd", x: 245, y: 252 },
+              { id: "Pine", label: "Pine", x: 415, y: 80 },
+              { id: "Riv", label: "River", x: 415, y: 252 },
+              { id: "Coast", label: "Coast", x: 565, y: 165 }
+            ],
+            edges: [
+              { id: "ec1", u: "Alp", v: "Hwy", weight: 4 },
+              { id: "ec2", u: "Alp", v: "Wet", weight: 7 },
+              { id: "ec3", u: "Hwy", v: "Pine", weight: 42 },
+              { id: "ec4", u: "Wet", v: "Riv", weight: 7 },
+              { id: "ec5", u: "Pine", v: "Coast", weight: 5 },
+              { id: "ec6", u: "Riv", v: "Coast", weight: 6 },
+              { id: "ec7", u: "Pine", v: "Riv", weight: 6 }
+            ]
+          })
+        };
+      }
+
+      let beyondModels = createBeyondModels();
+
+      function renderBeyondDomain(key, svgId, badgeId, chainId, noteElId, unit, explainFn) {
+        const model = beyondModels[key];
+        const svg = document.getElementById(svgId);
+        if (!model || !svg) return;
+        const res = dijkstraWithTrace(model, model.sourceId, model.targetId);
+        renderGraphToSvg(svg, model, {
+          compact: true,
+          optimalNodes: new Set(res.path || []),
+          optimalEdges: new Set(res.pathEdgeIds || [])
+        });
+        const badge = document.getElementById(badgeId);
+        if (badge) badge.textContent = `Optimal: ${fmtNum(res.distance)} ${unit}`;
+        renderPathSumPills(document.getElementById(chainId), model, res.path, res.distance, unit);
+        const noteEl = document.getElementById(noteElId);
+        if (noteEl && explainFn) noteEl.textContent = explainFn(res, model);
+      }
+
+      function renderBeyondNavigation() {
+        // Sync Neural parameters
+        const lesion = document.getElementById("bn-neural-lesion")?.checked;
+        const nSlider = Number(document.getElementById("bn-neural-slider")?.value || 6);
+        document.getElementById("bn-neural-slider-val").textContent = `${nSlider} ms`;
+        beyondModels.neural.edges[1].weight = lesion ? 50 : 3;
+        beyondModels.neural.edges[2].weight = nSlider;
+        renderBeyondDomain("neural", "svg-bn-neural", "bn-neural-badge", "bn-neural-chain", "bn-neural-note", "ms", (res) =>
+          res.path.includes("Thal")
+            ? "Signals bypass Parietal cortex and route through Thalamus -> Prefrontal plasticity loop."
+            : "Ventral Parietal-Prefrontal cascade provides lowest synaptic firing delay."
+        );
+
+        // Sync Electrical Grid parameters
+        const fault = document.getElementById("bn-grid-fault")?.checked;
+        const gSlider = Number(document.getElementById("bn-grid-slider")?.value || 4);
+        document.getElementById("bn-grid-slider-val").textContent = `${gSlider} \u03A9`;
+        beyondModels.grid.edges[0].weight = fault ? 80 : 3;
+        beyondModels.grid.edges[1].weight = gSlider;
+        renderBeyondDomain("grid", "svg-bn-grid", "bn-grid-badge", "bn-grid-chain", "bn-grid-note", "\u03A9", (res) =>
+          res.path.includes("SubN")
+            ? "Minimum resistance follows North Substation and Hospital spur (lowest Joule heating I\u00B2R)."
+            : "Breaker isolation forces power through Substation East & Transformer Hub."
+        );
+
+        // Sync Chemical Network parameters
+        const cat = document.getElementById("bn-chem-catalyst")?.checked;
+        const cSlider = Number(document.getElementById("bn-chem-slider")?.value || 48);
+        document.getElementById("bn-chem-slider-val").textContent = `${cSlider} kJ`;
+        beyondModels.chem.edges[2].weight = cat ? 12 : 46;
+        beyondModels.chem.edges[1].weight = cSlider;
+        renderBeyondDomain("chem", "svg-bn-chem", "bn-chem-badge", "bn-chem-chain", "bn-chem-note", "kJ/mol", (res) =>
+          res.path.includes("NO2")
+            ? "Pd/C catalysis dramatically drops nitro-reduction activation energy, flipping favored synthesis!"
+            : "Hydroxylation to Phenol remains kinetically preferred unless catalyzed."
+        );
+
+        // Sync Ecological Corridor parameters
+        const bridge = document.getElementById("bn-eco-bridge")?.checked;
+        const eSlider = Number(document.getElementById("bn-eco-slider")?.value || 7);
+        document.getElementById("bn-eco-slider-val").textContent = `${eSlider}`;
+        beyondModels.eco.edges[2].weight = bridge ? 4 : 42;
+        beyondModels.eco.edges[3].weight = eSlider;
+        renderBeyondDomain("eco", "svg-bn-eco", "bn-eco-badge", "bn-eco-chain", "bn-eco-note", "risk", (res) =>
+          res.path.includes("HwyX")
+            ? "Wildlife overpass eliminates highway mortality barrier, restoring northern alpine corridor!"
+            : "Animals avoid dangerous highway crossing and migrate via Southern Wetland & River basin."
+        );
+      }
+
+      const beyondIds = [
+        ["bn-neural-lesion", "neural"], ["bn-neural-slider", "neural"],
+        ["bn-grid-fault", "grid"], ["bn-grid-slider", "grid"],
+        ["bn-chem-catalyst", "chem"], ["bn-chem-slider", "chem"],
+        ["bn-eco-bridge", "eco"], ["bn-eco-slider", "eco"]
+      ];
+      for (const [elId, domKey] of beyondIds) {
+        const el = document.getElementById(elId);
+        if (!el) continue;
+        const ev = el.type === "checkbox" ? "change" : "input";
+        el.addEventListener(ev, () => {
+          beyondInteractedDomains.add(domKey);
+          renderBeyondNavigation();
+          if (beyondInteractedDomains.size >= 2) unlockAchievement("beyond");
+        });
+      }
+
+      document.getElementById("beyond-btn-reset-all")?.addEventListener("click", () => {
+        beyondModels = createBeyondModels();
+        document.getElementById("bn-neural-lesion").checked = false;
+        document.getElementById("bn-neural-slider").value = "6";
+        document.getElementById("bn-grid-fault").checked = false;
+        document.getElementById("bn-grid-slider").value = "4";
+        document.getElementById("bn-chem-catalyst").checked = false;
+        document.getElementById("bn-chem-slider").value = "48";
+        document.getElementById("bn-eco-bridge").checked = false;
+        document.getElementById("bn-eco-slider").value = "7";
+        renderBeyondNavigation();
+        showToast("Reset all 4 cross-disciplinary scientific labs.", "info");
+      });
+      renderBeyondNavigation();
 
       /* =====================================================================
          16. MATHEMATICAL FESTIVAL & SCIENCE MUSEUM ENTRANCE ENGINE (10s)
